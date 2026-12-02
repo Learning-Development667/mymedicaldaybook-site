@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>My Medical Daybook: your companion between appointments</title>
-  <meta name="description" content="A private daybook for anyone with a condition and a care team. The days between appointments, logged as they happen, turned into a report your nurse or doctor can read in a minute.">
+  <title>My Medical Daybook: a health diary for cancer, Crohn's and long-term conditions</title>
+  <meta name="description" content="A health diary you share with the people who help, for cancer treatment, Crohn's or colitis and any long-term condition. Log the days between appointments, then take your team a report they can read in a minute.">
   <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1B24" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="My Medical Daybook">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=21">
+  <link rel="stylesheet" href="css/site.css?v=23">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mymedicaldaybook.co.uk/#website","url":"https://mymedicaldaybook.co.uk/","name":"My Medical Daybook","alternateName":"Daybook","description":"Your companion between appointments.","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://mymedicaldaybook.co.uk/#org","name":"Mark 1 Apps Ltd","url":"https://mymedicaldaybook.co.uk/","logo":"https://mymedicaldaybook.co.uk/icons/icon-512.png"}]}</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -33,14 +33,21 @@
     <div class="wrap">
       <a class="lockup" href="#top">
         <img src="icons/icon-96.png" alt="" width="44" height="44">
-        <span><span class="pre">My Medical</span><span class="name">Daybook</span><span class="sr-only">, home</span></span>
+        <span><span class="pre">My Medical</span> <span class="name">Daybook</span><span class="sr-only">, home</span></span>
       </a>
       <nav aria-label="Site">
-        <a class="navlink" href="#does">What it does</a>
-        <a class="navlink" href="#guide">See it work</a>
+        <a class="navlink" href="#does">How it works</a>
+        <a class="navlink" href="#who">Who it helps</a>
         <a class="navlink" href="#reports">The reports</a>
-        <a class="navlink keep" href="#try">Try it</a>
+        <a class="navlink" href="story.html">Our story</a>
         <a class="navlink family" href="family.html"><span class="long">Meet the Family</span><span class="short">Family</span></a>
+        <a class="navlink keep" href="#try">Try a demo</a>
+        <details class="menu">
+          <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="menu-list">
+            <a href="#does">How it works</a><a href="#try">Try a demo</a><a href="#track">Choose what you track</a><a href="#who">Who it helps</a><a href="#reports">The reports</a><a href="#guide">See it work</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="support.html">Support</a>
+          </div>
+        </details>
         <a class="btn" href="#get">Get the app</a>
       </nav>
     </div>
@@ -48,237 +55,202 @@
 
   <main id="main">
 
-    <!-- 1. The opening: the app's own first screen -->
+    <!-- 1. The opening (v4, 2 December 2026, Mark: lead with what Daybook is and who it helps; the story goes to the end) -->
     <section class="hero" id="top" aria-labelledby="h-open">
       <div class="film">
         <img src="media/opener-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
-        <video muted playsinline preload="auto" poster="media/opener-poster.jpg" aria-hidden="true" tabindex="-1">
+        <video muted playsinline preload="none" poster="media/opener-poster.jpg" aria-hidden="true" tabindex="-1">
           <source src="media/opener.mp4" type="video/mp4">
         </video>
       </div>
       <div class="hero-top hero-in">
-        <h1 id="h-open"><span class="hero-pre">My Medical</span><span class="hero-brand">Daybook</span></h1>
+        <h1 id="h-open"><span class="hero-pre">My Medical</span> <span class="hero-brand">Daybook</span></h1>
         <p class="hero-strap">Your companion between appointments.</p>
-        <p class="hero-what">A shared health diary for you and the people who help. Log the days between appointments, then take your team a report they can read in a minute.</p>
-        <picture><source type="image/webp" srcset="icons/icon-264.webp"><img class="hero-icon" src="icons/icon-192.png" alt="" width="120" height="120"></picture>
+        <p class="hero-what">A health diary you share with the people who help. Log the days in between, then take your team a report they can read in a minute.</p>
       </div>
-      <a class="hero-band" href="#why"><span class="band-main"><span>See the story.</span> <span>See the app.</span> <span>See if it's for you.</span></span><span class="cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></a>
+      <nav class="who-pick" aria-label="Who are you?">
+        <a href="#for-patients" data-tab="patients"><small>I'm living with</small> <span>a condition</span></a>
+        <a href="#for-carers" data-tab="carers"><small>I'm caring for</small> <span>someone</span></a>
+        <a href="#clinicians" data-tab="clinicians"><small>I'm a nurse,</small> <span>doctor or therapist</span></a>
+      </nav>
     </section>
 
-    <!-- A way through for phones, and who it is for, before anything is asked (review, 22 November 2026) -->
-    <nav class="jump" aria-label="Jump to">
-      <div class="wrap">
-        <p class="jump-for">For cancer, Crohn's or colitis, and any long-term condition <span aria-hidden="true">&middot;</span> Records kept in the UK <span aria-hidden="true">&middot;</span> Not medical advice</p>
-        <div class="jump-links">
-          <a href="#does">What it does</a>
-          <a href="#try">Try a demo</a>
-          <a href="#get">Get the app</a>
-          <a href="family.html">Meet the Family</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- 2. Why it exists -->
-    <section class="sec solid" id="why" aria-labelledby="h-gap">
-      <div class="wrap grid2">
-        <figure class="reveal">
-          <div class="pic parallax">
-            <picture>
-              <source type="image/webp" srcset="media/night-800.webp?v=2 800w, media/night-1600.webp?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw">
-              <img src="media/night-1600.jpg?v=2" srcset="media/night-800.jpg?v=2 800w, media/night-1600.jpg?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="A bedside table at night with a lamp, a glass of water, reading glasses, a phone and an open notebook with a pen." width="1600" height="873" loading="lazy">
-            </picture>
-          </div>
-        </figure>
-        <div class="text reveal d1">
-          <p class="kicker">Why Daybook exists</p>
-          <h2 id="h-gap">The questions come when they come. By the appointment, they've gone.</h2>
-          <p>In August 2026 I was told I had stage 4 pancreatic cancer, already in my liver and my spine. I was 44. I was given 6 to 12 months, depending on how I responded to treatment.</p>
-          <p>After that, everything became a blur. News like that takes your memory with it.</p>
-          <p>Then came the everyday part. Tablets at different times. Temperatures. Side effects. What I'd managed to eat. And the questions, which arrived whenever they liked: in the car, over dinner, lying awake.</p>
-          <p>Some went on scraps of paper. Most went nowhere. I'd forget to tell Shelley, my wife and best friend, what I wanted to ask. By the time I sat down in front of the oncologist, I had very little to say and no idea where to start.</p>
-          <p>So I built Daybook, to catch them as they come.</p>
-          <p class="by">Mark Brown<span>, creator of Daybook</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. How it started, one problem at a time, and Shelley -->
-    <section class="sec" aria-labelledby="h-list">
-      <div class="wrap grid2 flip story">
-        <figure class="reveal">
-          <div class="pic parallax">
-            <picture>
-              <source type="image/webp" srcset="media/table-800.webp?v=2 800w, media/table-1600.webp?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw">
-              <img src="media/table-1600.jpg?v=2" srcset="media/table-800.jpg?v=2 800w, media/table-1600.jpg?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Two people's hands rest together on an open notebook at a kitchen table, beside two mugs of tea." width="1600" height="873" loading="lazy">
-            </picture>
-          </div>
-        </figure>
-        <div class="text reveal d1">
-          <p class="kicker">How it started</p>
-          <h2 id="h-list">The worst news of our lives. So we made something with it.</h2>
-          <p class="lead">Daybook wasn't planned. It grew one problem at a time.</p>
-          <ol class="grew">
-            <li><h3>Medicines</h3><p>It started as a way to track my tablets. I still forgot them, so I added Shelley. Her phone gets my reminders too, so she can tell me to take them, or fetch them for me.</p></li>
-            <li><h3>Pain</h3><p>Then new pains started. I wanted to ask the nurses and doctors what was causing them, but I'd forget, so I logged them as they happened.</p></li>
-            <li><h3>Questions</h3><p>Then we realised Shelley could add her own questions, the ones that came out of our conversations. I've always been dreadful at admin. Shelley has always been the best administrator I know; even our friends ask her to sort theirs. That's when I could see the beginning of Daybook.</p></li>
-            <li><h3>Food</h3><p>I had to put on weight before treatment, and Shelley kept asking what I'd eaten. A food diary made it easy to answer.</p></li>
-            <li><h3>Check-ins</h3><p>As treatment went on, I met new people, like the pain consultant. Morning and evening check-ins gave us a proper way to talk about my pain.</p></li>
-            <li><h3>Mood</h3><p>I started therapy, so I began tracking my mood and wellbeing. I'm good at telling myself I'm fine when I'm not, so Shelley can score how she thinks I am too.</p></li>
-            <li><h3>Reports</h3><p>With all of that in one place, it made sense to summarise it. Before each appointment I send it to my nurses and doctors, or print it and take it in: my readings, my week and, most importantly, every question we'd collected.</p></li>
-          </ol>
-          <p>Then friends with Crohn's asked for it, and it grew again.</p>
-          <p>Daybook doesn't give medical advice, and never will. It's a personal medical journal: what happened, in our own words, kept for the people who need to see it.</p>
-        </div>
-      </div>
-      <div class="wrap grid2 shelley">
-        <figure class="reveal">
-          <div class="pic film-walk">
-            <img src="media/walk-poster-1280.jpg" srcset="media/walk-poster-1280.jpg 1280w, media/walk-poster-1920.jpg 1920w" sizes="(min-width: 900px) 560px, 100vw" alt="A couple in their late fifties walk arm in arm along a frosty farm track towards a lone oak tree at sunrise." width="1280" height="720" loading="lazy">
-            <video class="walk" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-720="media/walk-720.mp4" data-src-1280="media/walk-1280.mp4"></video>
-          </div>
-        </figure>
-        <div class="text reveal d1">
-          <p class="kicker">Shelley</p>
-          <h2 id="h-shelley">None of this works without her.</h2>
-          <p>I have the ideas. Shelley is my sounding board, and the dedicated grown-up who gets me thinking.</p>
-          <p>We've been married 22 years. This news hit her as hard as it hit me. We were supposed to grow old together.</p>
-          <p>Daybook is the good thing we made out of the worst news, and we made it together.</p>
-        </div>
-      </div>
-      <!-- Helen's own words, shortened with her agreement, and the photo she chose (21 October 2026) -->
-      <div class="wrap grid2 flip shelley">
-        <div class="text reveal">
-          <p class="kicker">Then Helen asked</p>
-          <h2 id="h-helen">&ldquo;This could be life changing.&rdquo;</h2>
-          <blockquote class="quote">
-            <p>I was round Mark's when he showed me the Daybook he'd created to help him keep track of his cancer. I was blown away. I have Crohn's disease, and straight away I asked whether it could work for that too.</p>
-            <p>Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, "Oh, I should have asked that."</p>
-            <p>Now I can log how I've slept, what I've had to drink, even a mild headache, and start joining the dots. On the days I meditate, go to the gym or use the hot and cold tub, my symptoms often seem less troublesome, and I've got the record to show my team. My questions are there in front of me too.</p>
-            <p>For me, having everything in one space is a game changer.</p>
-            <p class="by">Helen<span>, living with Crohn's disease</span></p>
-          </blockquote>
-        </div>
-        <figure class="reveal d1">
-          <div class="pic parallax">
-            <picture>
-              <source type="image/webp" srcset="media/helen-800.webp 800w, media/helen-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw">
-              <img src="media/helen-1600.jpg" srcset="media/helen-800.jpg 800w, media/helen-1600.jpg 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="A woman wrapped in a white robe sits on a bench beside a steaming wooden hot tub in a frosty garden at sunrise, smiling, with a mug of tea in her hand." width="1600" height="873" loading="lazy">
-            </picture>
-          </div>
-        </figure>
-      </div>
-      <!-- After the story: a quiet way on, not a second pitch (review, 22 November 2026) -->
-      <div class="wrap"><p class="softcta reveal">Want to see it for yourself? <a href="#try">Try a demo, no account needed</a> or <a href="#get">get the app</a>.</p></div>
-    </section>
-
-    <!-- 4. What it does, between appointments -->
+    <!-- 2. How it works: the three things it does -->
     <section class="sec solid" id="does" aria-labelledby="h-does">
       <div class="wrap">
         <div class="sec-head centre reveal">
-          <p class="kicker">Between appointments</p>
-          <h2 id="h-does">The weeks in between are where it all happens. Daybook is built for them.</h2>
-          <p class="lead">A minute in the morning, a minute at night, a few taps through the day. By the next appointment, the whole story is there.</p>
+          <p class="kicker">How it works</p>
+          <h2 id="h-does">Log it. Share it. Take it in.</h2>
+          <p class="lead">Daybook does three things, in a minute or two a day.</p>
         </div>
-        <div class="features">
-          <article class="feat reveal">
-            <div class="shot"><img src="guide/checkin-2.webp" alt="The morning check-in: one question on the screen, a slider from 1 to 10, and Back, Skip and Next underneath." width="780" height="1688" loading="lazy"></div>
-            <h3>Two check-ins a day</h3>
-            <p>A minute each, morning and evening: sleep, symptoms, pain and mood, one question a screen. Say it instead of typing it with Tap to speak.</p>
+        <div class="steps3">
+          <article class="step3 reveal">
+            <div class="shot"><img src="guide/story-3.webp" alt="Today in Daybook: the morning check-in done, then the tiles for vitals, pain, drink, food, note and sleep." width="780" height="1688" loading="lazy"></div>
+            <div><h3>Log it</h3><p>A check-in morning and evening, and a tap on a tile when something happens: pain, a dose, a meal, a question at 3am.</p></div>
           </article>
-          <article class="feat reveal d1">
-            <div class="shot"><img src="guide/reading-1.webp" alt="Today in Daybook: the day's check-ins, then nine tiles, Vitals, Pain, Drink, Food, Note, Sleep, Bowels, Symptom and Medicine." width="780" height="1688" loading="lazy"></div>
-            <h3>Log anything in a few taps</h3>
-            <p>Vitals, pain, a drink, a meal, a note, sleep, bowels, a symptom, a dose: nine buttons on the first screen, each a few taps, with the time filled in for you.</p>
+          <article class="step3 reveal d1">
+            <div class="shot"><img src="guide/whosees-2.webp" alt="A care circle: the patient, a family carer, and a friend who sees everything except wellbeing." width="780" height="1688" loading="lazy"></div>
+            <div><h3>Share it</h3><p>Your care circle sees what you choose, on their own phones. Nobody has to ask how the week went.</p></div>
           </article>
-          <article class="feat reveal d2">
-            <div class="shot"><img src="guide/meds-1.webp" alt="The Meds tab: each medicine as a card with its name, how many doses are done today, and a Log now button." width="780" height="1688" loading="lazy"></div>
-            <h3>Medicines and reminders</h3>
-            <p>Every medicine with its dose and how many are done today. Log now is one tap. Reminders arrive as notifications at the times you set, with the names kept off the lock screen if you like.</p>
+          <article class="step3 reveal d2">
+            <div class="shot"><img src="guide/story-9.webp" alt="Notes for the team open in the app, ready to print or save as a PDF." width="780" height="1688" loading="lazy"></div>
+            <div><h3>Take it in</h3><p>Before the appointment, a report with your questions first. Print it, or send it to your team from the app.</p></div>
           </article>
-          <article class="feat reveal">
-            <div class="shot"><img src="guide/question-2.webp" alt="A question for the team being typed, with chips for who it is for: Oncology, Gastro, General, Not sure, Dietitian, Wellbeing, Pain team." width="780" height="1688" loading="lazy"></div>
-            <h3>Questions that wait for the appointment</h3>
-            <p>Write it when it comes to you, say who it is for, and it heads that team's report with room under it for the answer. Record the answer in clinic so nobody has to take notes.</p>
+        </div>
+        <p class="madeby reveal">Made by Mark, living with stage 4 cancer, and his wife Shelley. <a href="story.html">Read our story</a></p>
+        <p class="trustline reveal">For cancer, Crohn's or colitis, and any long-term condition <span aria-hidden="true">&middot;</span> Records kept in the UK <span aria-hidden="true">&middot;</span> Not medical advice</p>
+      </div>
+    </section>
+
+    <!-- 3. Three ways in, each with its demo (the demos were their own section before v4) -->
+    <section class="sec" id="try" aria-labelledby="h-try">
+      <div class="wrap">
+        <div class="sec-head centre reveal">
+          <p class="kicker">Set up for what you live with</p>
+          <h2 id="h-try">Three ways in. One Daybook.</h2>
+          <p class="lead">Choose one, or more than one. Each has a demo with a made-up person and a month of records. No account, nothing saved.</p>
+        </div>
+        <div class="packs" id="packs">
+          <article class="pack">
+            <div class="ph"><img src="guide/treatment-1.webp" alt="The Treatment tab: a month's calendar with the chemo sessions marked." width="780" height="1688" loading="lazy"></div>
+            <div class="pb">
+              <h3>Cancer treatment</h3>
+              <p class="for">Chemo, radiotherapy, immunotherapy</p>
+              <ul><li>Your cycles on a calendar, sessions ticked off</li><li>Side effects asked about for three days after each session</li><li>Temperatures shown against your alert card's limits</li></ul>
+              <a class="go" href="https://app.mymedicaldaybook.co.uk/?preview=cancer">Try Sam's demo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </article>
-          <article class="feat reveal d1">
-            <div class="shot"><img src="guide/week-2.webp" alt="Your week: a question with four word answers to tap, Not at all, A little, Quite a bit, A lot." width="780" height="1688" loading="lazy"></div>
-            <h3>Your week, in your own words</h3>
-            <p>Five minutes once a week, ending on the day you choose, your treatment day if you like: what helped, what was hardest, the week in a sentence. The mood and wellbeing report is built from it.</p>
+          <article class="pack">
+            <div class="ph"><img src="guide/ibd-1.webp" alt="Today with Crohn's or colitis set up, and I think I'm flaring near the top." width="780" height="1688" loading="lazy"></div>
+            <div class="pb">
+              <h3>Crohn's or colitis</h3>
+              <p class="for">Flares, injections, results</p>
+              <ul><li>Bowels in a few taps, with blood and urgency</li><li>"I think I'm flaring": the last week summed up to read out</li><li>Your flare plan in your team's own words</li></ul>
+              <a class="go" href="https://app.mymedicaldaybook.co.uk/?preview=ibd">Try Jo's demo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </article>
-          <article class="feat reveal d2">
-            <div class="shot"><img src="guide/contacts-3.webp" alt="Who to contact on More: a nurse's card with her role, number and email, and Call and Email buttons." width="780" height="1688" loading="lazy"></div>
-            <h3>Who to contact, one tap</h3>
-            <p>The ward, the nurse, the GP, the advice line: a name, a number, an email. Call or email in one tap, and send any report to any of them from the app.</p>
+          <article class="pack">
+            <div class="ph"><img src="guide/owntrack-3.webp" alt="Today with a tile of the person's own, Fatigue, beside the others." width="780" height="1688" loading="lazy"></div>
+            <div class="pb">
+              <h3>Any long-term condition</h3>
+              <p class="for">Chronic pain, fatigue, migraine, anything else</p>
+              <ul><li>Your own symptoms, and tiles of your own</li><li>Pain and pain relief, and what pain stopped you doing</li><li>Reports for your GP or any team you see</li></ul>
+              <p class="robin"><b>How Robin uses it.</b> Lower back pain and sciatica: pain twice a day, stiffness first thing, hours at the desk and a daily walk, and the Pain report for the pain clinic. <i>Robin is made up, like the demo.</i></p>
+              <a class="go" href="https://app.mymedicaldaybook.co.uk/?preview=general">Try Robin's demo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </article>
+        </div>
+        <p class="swipehint" aria-hidden="true">Swipe for the other two</p>
+        <p class="trynote">The demos open the app itself in your browser. Tap Leave demo at the top to come back here.</p>
+      </div>
+    </section>
+
+    <!-- 4. You choose what you track -->
+    <section class="sec solid" id="track" aria-labelledby="h-track">
+      <div class="wrap tracks">
+        <div class="text reveal">
+          <p class="kicker">Yours to shape</p>
+          <h2 id="h-track">You choose what you track.</h2>
+          <p class="lead">Today shows the tiles you pick. Hide the ones you never use, and add your own.</p>
+          <ul class="tilechips" aria-label="Examples of tiles"><li>Pain</li><li>Medicines</li><li>Sleep</li><li>Food</li><li>Mood</li><li class="own">Fatigue</li><li class="own">Brain fog</li><li class="own">Stiffness first thing</li></ul>
+          <ul class="ticks">
+            <li>Tiles of your own: a yes or no, a number, or a 0 to 10 slider</li>
+            <li>Each gets its own chart on Trends and a line on the report</li>
+            <li>Your own tiles are asked about in the evening check-in</li>
+          </ul>
+        </div>
+        <div class="pair reveal d1">
+          <img src="guide/owntrack-6.webp" alt="Choose tiles: a list of tiles to tick, with tiles of your own under it." width="780" height="1688" loading="lazy">
+          <img src="guide/owntrack-7.webp" alt="Trends with a card of its own for a tile the person added." width="780" height="1688" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Who it helps: one tab each for patients, carers and clinicians (without script, all three show) -->
+    <section class="sec" id="who" aria-labelledby="h-who">
+      <div class="wrap">
+        <div class="sec-head centre reveal">
+          <p class="kicker">Who it helps</p>
+          <h2 id="h-who">Built for everyone in the room.</h2>
+        </div>
+        <div class="whotabs" role="tablist" aria-label="Who it helps" hidden>
+          <button type="button" role="tab" id="tab-patients" aria-controls="for-patients" aria-selected="true">Patients</button>
+          <button type="button" role="tab" id="tab-carers" aria-controls="for-carers" aria-selected="false" tabindex="-1">Carers and family</button>
+          <button type="button" role="tab" id="tab-clinicians" aria-controls="clinicians" aria-selected="false" tabindex="-1">Nurses and doctors</button>
+        </div>
+        <div class="whopanel" id="for-patients" role="tabpanel" aria-labelledby="tab-patients">
+          <div>
+            <h3>Walk in with the whole story, and your questions in front of you.</h3>
+            <ul class="ticks">
+              <li>Questions written down when they come, waiting at the top of the report</li>
+              <li>The bad days kept, not smoothed over by the time someone asks</li>
+              <li>Medicines and reminders, on your phone and, if you like, someone else's</li>
+              <li>Two check-ins a day, a minute each, with Tap to speak when typing is too much</li>
+              <li>A clinic letter explained in plain English by Daybook Assistant, only when you ask</li>
+            </ul>
+            <div class="ctas"><a class="btn" href="#get">Get the app</a><a class="btn-ghost" href="#try">Try a demo</a></div>
+          </div>
+          <blockquote class="quote">
+            <p>"Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, 'Oh, I should have asked that.' &hellip; My questions are there in front of me too."</p>
+            <p class="by">Helen<span>, living with Crohn's disease</span></p>
+          </blockquote>
+        </div>
+        <div class="whopanel" id="for-carers" role="tabpanel" aria-labelledby="tab-carers">
+          <div>
+            <h3>Keep up without having to ask, and step in when it helps.</h3>
+            <ul class="ticks">
+              <li>The same record and the same reports, on your own phone</li>
+              <li>Your own view of their day and their week, kept apart from theirs, never mixed in</li>
+              <li>Their medicine reminders on your phone too, so you can nudge or fetch</li>
+              <li>Your own questions for the team, on the same report</li>
+              <li>They choose what each person sees, and can change it at any time</li>
+            </ul>
+            <p class="how"><b>Joining someone's circle?</b> Ask them to invite you from the app. <b>Setting it up for them?</b> They agree to it themselves, unless you hold legal authority to act for them.</p>
+            <div class="ctas"><a class="btn" href="#get">Get the app</a><a class="btn-ghost" href="#try">Try a demo</a></div>
+          </div>
+          <blockquote class="quote">
+            <p>"I can keep track of what's happening with Mark without us having the same cancer conversation every time, so when we're together we can talk about other things. But there's always enough in the app that I can see when they might need extra help, and I can just ask Shelley what I need to do."</p>
+            <p class="by">Hayley<span>, Mark and Shelley's friend</span></p>
+          </blockquote>
+        </div>
+        <div class="whopanel" id="clinicians" role="tabpanel" aria-labelledby="tab-clinicians">
+          <div>
+            <h3>Two or three pages, read in a minute, in your patient's own words.</h3>
+            <ul class="facts">
+              <li><b>What reaches you:</b> a PDF by email from reporting@mymedicaldaybook.co.uk, in your patient's name with them copied in, or pages they print and bring. Nothing to install or sign in to.</li>
+              <li><b>What is on it:</b> readings and doses as logged, their own words, and simple sums. No advice.</li>
+              <li><b>What comes first:</b> their questions for you, with room to write the answers.</li>
+              <li><b>Where the numbers come from:</b> typed in by your patient or the people who help them, or from Apple Health or Health Connect if they choose.</li>
+              <li><b>Nobody watches it:</b> Daybook does not monitor anyone, and a report is not a referral.</li>
+              <li><b>Who runs it:</b> Mark 1 Apps Ltd, registered with the ICO. Not a medical device, and not an NHS service.</li>
+            </ul>
+            <p><a href="media/report-notes-1.jpg">See an example page</a>, made with made-up details.</p>
+          </div>
+          <!-- Carmen Kane's own words, given 17 November 2026; "cancer" taken out of the last sentence with her agreement (Mark, 18 November 2026) -->
+          <blockquote class="quote">
+            <p>"Working as a psychotherapist and asking my clients to recall what has happened over the last two weeks is hard at the best of times, and harder still when they are overwhelmed or distressed. With Daybook important things are written down on the day, so nothing gets lost and the bad days aren't smoothed over by the time I meet with the client.</p>
+            <p>This means I am able to read their experiences and challenges before our next session so I am able to best support them. Daybook is a great resource and I am excited to see how it is used and developed as an amazing tool for patients."</p>
+            <p class="by"><a href="https://www.hgi.org.uk/find-therapist/therapist/carmen-kane" rel="noopener">Carmen Kane</a><span>, Therapist/Trainer</span></p>
+          </blockquote>
         </div>
         <div class="also reveal">
           <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="12" height="20" rx="6"/><path d="M10 20a12 12 0 0 0 24 0M22 32v6M16 38h12"/></svg>
-            <div><b>Talk instead of type</b><p>Every box has a Tap to speak button under it. Tap, say it, tap again. The words appear and can be changed like typed text. Keyboards are hard on a bad day.</p></div>
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="28" height="30" rx="4"/><path d="M15 18h14M15 24h14M15 30h8"/></svg>
+            <div><b>Your week, in your own words</b><p>Five minutes once a week: what helped, what was hardest, the week in a sentence.</p></div>
           </div>
           <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h14l8 8v24H12z"/><path d="M26 6v8h8M17 22h10M17 28h10M17 34h6"/></svg>
-            <div><b>Letters explained</b><p>Photograph a clinic letter, a label or a plan and Daybook Assistant explains it in plain English, only when you ask, with the questions worth taking back to the team.</p></div>
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h6l3 8-4 3a20 20 0 0 0 6 6l3-4 8 3v6a3 3 0 0 1-3 3A26 26 0 0 1 8 11a3 3 0 0 1 3-3z"/></svg>
+            <div><b>Who to contact, one tap</b><p>The ward, the nurse, the GP, the advice line. Call or email in one tap, and send any report to any of them.</p></div>
           </div>
           <div class="it">
             <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h8l4-10 6 20 4-14 3 4h7"/></svg>
-            <div><b>Apple Health or Health Connect, if you want them</b><p>Steps, sleep, workouts, weight, resting heart rate and your food app's totals can arrive by themselves: from Apple Health on an iPhone, or Health Connect on Android. Everything can be typed in instead, so Daybook works in full without them.</p></div>
-          </div>
-          <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c-7 8-11 13-11 19a11 11 0 0 0 22 0c0-6-4-11-11-19z"/><path d="M17 27a5 5 0 0 0 5 5"/></svg>
-            <div><b>Crohn's or colitis</b><p>Bowels with blood and urgency, a flare plan in the team's own words, "I think I'm flaring" with the last week summed up to read out on the phone, results as the lab gave them, injections and steroid courses on the calendar.</p></div>
-          </div>
-          <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="30" height="27" rx="4"/><path d="M7 18h30M15 6v8M29 6v8"/><circle cx="22" cy="28" r="3"/></svg>
-            <div><b>Cancer treatment</b><p>Your treatment cycles on a calendar, sessions marked done, side effects asked about for three days after each one, and every temperature shown against the limits on your hospital's alert card.</p></div>
-          </div>
-          <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="15"/><path d="M22 15v14M15 22h14"/></svg>
-            <div><b>Another long-term condition</b><p>Any long-term condition: your own symptoms on the Symptom tile, your own things to track, peak flow, appointments on the calendar, and reports for your GP or any team you see.</p></div>
-          </div>
-          <div class="it">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><circle cx="30" cy="18" r="5"/><path d="M5 36a11 11 0 0 1 22 0M24 36a9 9 0 0 1 15-6"/></svg>
-            <div><b>Your care circle</b><p>Your care circle is you and the people you choose. Invite the people who help. They see what you see, from their own phone. A carer adds their own view of the day and the week, kept apart from yours, never mixed in.</p></div>
+            <div><b>Apple Health or Health Connect, if you want them</b><p>Steps, sleep, weight and resting heart rate can arrive by themselves. Daybook works in full without them.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. See it work -->
-    <section class="sec" id="guide" aria-labelledby="h-guide">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="kicker">See it work</p>
-          <h2 id="h-guide">The real screens, step by step.</h2>
-          <p class="lead">These are the app's own screens, with made-up data, played as they happen. Start with the whole story: a day's logging, a question, then the report made and sent.</p>
-        </div>
-        <div class="guide reveal d1">
-          <div class="chips gchips" id="g-chips" role="group" aria-label="Walk-throughs"><span class="muted">Loading the walk-throughs</span></div>
-          <div class="gphone" id="g-phone" role="img" aria-label="Daybook on a phone, playing the chosen walk-through">
-            <img id="g-img" src="guide/story-1.webp" alt="" width="780" height="1688">
-            <span class="gring" id="g-ring" hidden></span>
-          </div>
-          <div class="gwords">
-            <p class="gstep" id="g-step">Step 1</p>
-            <p class="gcap" id="g-cap" aria-live="polite">Loading the walk-through.</p>
-            <div class="gctl">
-              <button class="btn-ghost arrow" type="button" id="g-prev" aria-label="Previous step">&#8249;</button>
-              <button class="btn-ghost play" type="button" id="g-play" aria-pressed="false">Play</button>
-              <button class="btn-ghost arrow" type="button" id="g-next" aria-label="Next step">&#8250;</button>
-            </div>
-            <details class="gall" id="g-all">
-              <summary>Read all the steps</summary>
-              <p class="gintro" id="g-intro"></p>
-              <ol class="glist" id="g-list" aria-label="The steps in words"></ol>
-            </details>
-          </div>
-        </div>
-      </div>
-      <!-- After the guide: a quiet way on (Mark, 23 November 2026) -->
-      <div class="wrap"><p class="softcta reveal">Seen enough? <a href="#get">Get the app</a> or <a href="#try">try a demo, no account needed</a>.</p></div>
-    </section>
-
-    <!-- 6. The reports -->
+    <!-- 6. The reports (v4: the clinicians' part and Carmen's words moved to Who it helps) -->
     <section class="sec solid" id="reports" aria-labelledby="h-report">
       <div class="wrap">
         <div class="sec-head centre reveal">
@@ -320,9 +292,9 @@
           <div class="text reveal">
             <h3>Every report says where it came from</h3>
             <ul>
-              <li><b>Your questions,</b> with space for the answers, and the answers recorded in clinic.</li>
-              <li><b>What changed,</b> in plain sentences: a high temperature, pain creeping up, nights of poor sleep, weight going down. Facts the app worked out, never advice.</li>
-              <li><b>The charts,</b> drawn from what was logged, with the limits your team uses shaded in.</li>
+              <li><b>Your questions,</b> with space for the answers.</li>
+              <li><b>What changed,</b> in plain sentences: a high temperature, pain creeping up, nights of poor sleep, weight going down. Simple sums from what was logged, never advice.</li>
+              <li><b>The charts,</b> drawn from what was logged, with a few fixed bands shaded in; each chart's key says where.</li>
               <li><b>The notes,</b> week by week, in your own words, or summarised by Daybook Assistant if you ask it to.</li>
               <li><b>Sent from the app,</b> as a PDF, to any contact with an email address, with a copy to you.</li>
             </ul>
@@ -336,91 +308,73 @@
             </div>
           </figure>
         </div>
-        <!-- For the people who receive the reports (review, 22 November 2026) -->
-        <div class="forteam reveal" id="clinicians">
-          <h3>For nurses, doctors and therapists</h3>
-          <ul>
-            <li><b>What reaches you:</b> two or three pages, by email from your patient or on paper. Nothing to install or sign in to.</li>
-            <li><b>What is on them:</b> facts as logged and the patient's own words, never advice or interpretation.</li>
-            <li><b>What comes first:</b> their questions for you, with room to write the answers.</li>
-          </ul>
-          <p><a href="media/report-notes-1.jpg">See an example page</a>, made with made-up details.</p>
-        </div>
-        <!-- Carmen Kane's own words, given 17 November 2026; "cancer" taken out of the last sentence with her agreement (Mark, 18 November 2026) -->
-        <div class="quotes pro reveal">
-          <blockquote class="quote">
-            <p>"Working as a psychotherapist and asking my clients to recall what has happened over the last two weeks is hard at the best of times, and harder still when they are overwhelmed or distressed. With Daybook important things are written down on the day, so nothing gets lost and the bad days aren't smoothed over by the time I meet with the client.</p>
-            <p>This means I am able to read their experiences and challenges before our next session so I am able to best support them. Daybook is a great resource and I am excited to see how it is used and developed as an amazing tool for patients."</p>
-            <p class="by"><a href="https://www.hgi.org.uk/find-therapist/therapist/carmen-kane" rel="noopener">Carmen Kane</a><span>, Therapist/Trainer</span></p>
-          </blockquote>
-        </div>
         <!-- Get the app, after the reports (21 November 2026) -->
         <div class="getband reveal inline" role="region" aria-labelledby="gb-2"><div class="gb-head"><img class="gb-icon" src="icons/icon-264.webp" alt="" width="92" height="92"><div><p class="gb-kicker">Before your next appointment</p><h3 class="gb-title" id="gb-2">Take your first report with you.</h3><p class="gb-line">Log the days in between, then print it or send it to your team from the app.</p></div></div><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=uk.co.mark1apps.daybook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V9.5z"/><path d="M5 9.5a7 7 0 0 1 14 0"/><path d="M8.5 5l-1.5-2.2M15.5 5l1.5-2.2"/><circle cx="9.5" cy="7.2" r=".7" fill="currentColor"/><circle cx="14.5" cy="7.2" r=".7" fill="currentColor"/><path d="M9 18.5v2.5M15 18.5v2.5"/></svg><small>Android · open Beta</small><b>Google Play</b></a><a class="store" href="https://testflight.apple.com/join/4gUcyMJW" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M10.5 4.6h3"/><path d="M10.8 19h2.4"/></svg><small>iPhone · Beta on</small><b>TestFlight</b></a><a class="store web" href="https://app.mymedicaldaybook.co.uk/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><small>Any device</small><b>In your browser</b></a></div><p class="gb-note"><a href="#try">Or try a demo first, no account needed</a></p></div>
       </div>
     </section>
 
-    <!-- 7. Your circle -->
-    <section class="sec" aria-labelledby="h-circle">
-      <div class="wrap grid2 circle">
-        <figure class="reveal">
-          <div class="pic parallax">
-            <picture>
-              <source type="image/webp" srcset="media/circle-800.webp 800w, media/circle-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw">
-              <img src="media/circle-1600.jpg" srcset="media/circle-800.jpg 800w, media/circle-1600.jpg 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Four friends in their forties and fifties laugh together around a garden table at dusk, with a candle, a teapot and string lights." width="1600" height="873" loading="lazy">
-            </picture>
-          </div>
-        </figure>
-        <div class="text reveal d1">
-          <p class="kicker">The people around you</p>
-          <h2 id="h-circle">Your circle sees what you see. Nobody has to ask twice.</h2>
-          <p>Invite the people who help: a partner, a daughter, a friend who drives you to chemo. They see the same record and the same report, from their own phone. The ones who want to know can keep up without you having to repeat it, and the ones you'd rather talk to about anything else can.</p>
-          <p>The circle is yours. Only you, or whoever set it up for you, can invite or remove anyone, and nobody outside it sees your records. Nobody at Daybook looks at them either.</p>
-        </div>
-        <div class="quotes reveal d2">
-          <blockquote class="quote">
-            <p>"I can keep track of what's happening with Mark without us having the same cancer conversation every time, so when we're together we can talk about other things. But there's always enough in the app that I can see when they might need extra help, and I can just ask Shelley what I need to do."</p>
-            <p class="by">Hayley<span>, Mark and Shelley's friend</span></p>
-          </blockquote>
-          <!-- Keith's quote was taken off on 20 October 2026 until Mark has a better one. Shelley's quote goes here once she has given it (the Crohn's friend's words sit under How it started). Nothing made up goes on this page. -->
-        </div>
-      </div>
-      <!-- After the care circle: a quiet way on (Mark, 23 November 2026) -->
-      <div class="wrap"><p class="softcta reveal">Ready to start your care circle? <a href="#get">Get the app</a> and invite the people who help when you are ready.</p></div>
-    </section>
-
-    <!-- 8. Try it -->
-    <section class="sec solid" id="try" aria-labelledby="h-try">
+    <!-- 7. See it work -->
+    <section class="sec" id="guide" aria-labelledby="h-guide">
       <div class="wrap">
-        <div class="sec-head centre reveal">
-          <p class="kicker">Try it</p>
-          <h2 id="h-try">Have a look round first. No account, nothing saved.</h2>
-          <p class="lead">Each demo is a made-up person with a month of records. Tap around, log things, open the reports. When you leave, it is gone.</p>
+        <div class="sec-head reveal">
+          <p class="kicker">See it work</p>
+          <h2 id="h-guide">The real screens, step by step.</h2>
+          <p class="lead">These are the app's own screens, with made-up data, played as they happen. Start with the whole story: a day's logging, a question, then the report made and sent.</p>
         </div>
-        <div class="try2">
-          <a class="trycard reveal" href="https://app.mymedicaldaybook.co.uk/?preview=cancer">
-            <span class="tag">Demo</span>
-            <h3>Cancer treatment</h3>
-            <p>Sam, part way through chemo: the check-ins, the treatment calendar with its cycles, side effects after each session, the medicines, and Notes for the team.</p>
-            <span class="go">Open the cancer demo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="trycard reveal d1" href="https://app.mymedicaldaybook.co.uk/?preview=ibd">
-            <span class="tag">Demo</span>
-            <h3>Crohn's or colitis</h3>
-            <p>Jo, through a flare: bowels with blood and urgency, the flare plan and the advice line, results as the lab gave them, injections on the calendar, and the Crohn's and colitis report.</p>
-            <span class="go">Open the Crohn's demo <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="trycard reveal d2" href="https://app.mymedicaldaybook.co.uk/?preview=general">
-            <span class="tag">Demo</span>
-            <h3>Any long-term condition</h3>
-            <p>Daybook works for any long-term condition: your own symptoms, your own things to track, readings, appointments and reports for whoever you see. In this demo, Robin is living with back pain and sciatica.</p>
-            <span class="go">Open the demo (chronic pain) <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
+        <div class="guide reveal d1">
+          <div class="chips gchips" id="g-chips" role="group" aria-label="Walk-throughs"><span class="muted">Loading the walk-throughs</span></div>
+          <div class="gphone" id="g-phone" role="img" aria-label="Daybook on a phone, playing the chosen walk-through">
+            <img id="g-img" src="guide/story-1.webp" alt="" width="780" height="1688">
+            <span class="gring" id="g-ring" hidden></span>
+          </div>
+          <div class="gwords">
+            <p class="gstep" id="g-step">Step 1</p>
+            <p class="gcap" id="g-cap" aria-live="polite">Loading the walk-through.</p>
+            <div class="gctl">
+              <button class="btn-ghost arrow" type="button" id="g-prev" aria-label="Previous step">&#8249;</button>
+              <button class="btn-ghost play" type="button" id="g-play" aria-pressed="false">Play</button>
+              <button class="btn-ghost arrow" type="button" id="g-next" aria-label="Next step">&#8250;</button>
+            </div>
+            <details class="gall" id="g-all">
+              <summary>Read all the steps</summary>
+              <p class="gintro" id="g-intro"></p>
+              <ol class="glist" id="g-list" aria-label="The steps in words"></ol>
+            </details>
+          </div>
         </div>
-        <p class="trynote">The demos open the app itself in your browser. Tap Leave demo at the top to come back here.</p>
+      </div>
+      <!-- After the guide: a quiet way on (Mark, 23 November 2026) -->
+      <div class="wrap"><p class="softcta reveal">Seen enough? <a href="#get">Get the app</a> or <a href="#try">try a demo, no account needed</a>.</p></div>
+    </section>
+
+    <!-- 8. Private by design, before the ask (review 2) -->
+    <section class="band" aria-labelledby="h-private">
+      <div class="wrap">
+        <h2 id="h-private">Private by design.</h2>
+        <div class="promises">
+          <div class="promise">
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="19" width="24" height="18" rx="4"/><path d="M15 19v-5a7 7 0 0 1 14 0v5"/><circle cx="22" cy="28" r="2"/></svg>
+            <div><b>Yours, and your circle's.</b><p>Each circle's records are seen only by its own members, and only what each is allowed to see, enforced by the database itself. Nobody else, and nothing sold to anyone.</p></div>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="22" cy="20" r="4"/></svg>
+            <div><b>Stored in the UK.</b><p>Your records are stored in London, over a secure connection. Only what you choose to send to Daybook Assistant goes to Anthropic in the US. Mark 1 Apps Ltd is registered with the ICO.</p></div>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 24V11a3 3 0 0 1 6 0v10"/><path d="M24 21a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v6a9 9 0 0 1-9 9h-3a9 9 0 0 1-8-5l-5-9a3 3 0 0 1 5-3l2 3"/></svg>
+            <div><b>Nothing leaves without a tap.</b><p>A report goes to the team only when you send it. Daybook Assistant sees something only when you tap its button. It runs on Claude by Anthropic in the US, as the privacy policy explains.</p></div>
+          </div>
+          <div class="promise">
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="13"/><path d="M22 19v9"/><circle cx="22" cy="15" r="1.2" fill="currentColor"/></svg>
+            <div><b>Not medical advice.</b><p>Daybook keeps the record and does the sums. Your team makes the decisions. Daybook is independent, not an NHS service, and its reports work for any NHS or private team. In an emergency call 999; for urgent advice call 111.</p></div>
+          </div>
+        </div>
+        <p class="keepline"><b>Yours to keep.</b> Daybook is run by Mark 1 Apps Ltd, a family company with two directors, and you can download everything you have logged at any time.</p>
+        <p style="margin-top: 28px"><a href="privacy.html">Read the privacy policy</a>, written in plain English.</p>
       </div>
     </section>
 
-    <!-- 9. Get Daybook (21 November 2026: no codes since the app's v477; it took the code box's place) -->
+    <!-- 9. Get Daybook, after the trust facts (21 November 2026: no codes since the app's v477; it took the code box's place) -->
     <section class="sec" id="get" aria-labelledby="h-get">
       <div class="wrap">
         <div class="sec-head centre reveal">
@@ -456,30 +410,24 @@
       </div>
     </section>
 
-    <!-- 10. Private by design -->
-    <section class="band" aria-labelledby="h-private">
-      <div class="wrap">
-        <h2 id="h-private">Private by design.</h2>
-        <div class="promises">
-          <div class="promise">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="19" width="24" height="18" rx="4"/><path d="M15 19v-5a7 7 0 0 1 14 0v5"/><circle cx="22" cy="28" r="2"/></svg>
-            <div><b>Yours, and only yours.</b><p>Each circle's records are seen only by its own members, enforced by the database itself. Nobody else, and nothing sold to anyone.</p></div>
+    <!-- 10. Why we made it: the story has its own page since v4 (Mark, 2 December 2026: one address to share from Instagram) -->
+    <section class="sec solid" id="story" aria-labelledby="h-story">
+      <span id="why" class="anchor" aria-hidden="true"></span>
+      <div class="wrap grid2">
+        <figure class="reveal">
+          <div class="pic parallax">
+            <picture>
+              <source type="image/webp" srcset="media/night-800.webp?v=2 800w, media/night-1600.webp?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw">
+              <img src="media/night-1600.jpg?v=2" srcset="media/night-800.jpg?v=2 800w, media/night-1600.jpg?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="A bedside table at night with a lamp, a glass of water, reading glasses, a phone and an open notebook with a pen." width="1600" height="873" loading="lazy">
+            </picture>
           </div>
-          <div class="promise">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="22" cy="20" r="4"/></svg>
-            <div><b>Kept in the UK.</b><p>Your records are stored in London, over a secure connection. Mark 1 Apps Ltd is registered with the ICO.</p></div>
-          </div>
-          <div class="promise">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 24V11a3 3 0 0 1 6 0v10"/><path d="M24 21a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v6a9 9 0 0 1-9 9h-3a9 9 0 0 1-8-5l-5-9a3 3 0 0 1 5-3l2 3"/></svg>
-            <div><b>Nothing leaves without a tap.</b><p>A report goes to the team only when you send it. Daybook Assistant, the AI helper, sees something only when you tap its button. It runs on Claude by Anthropic in the US, as the privacy policy explains.</p></div>
-          </div>
-          <div class="promise">
-            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="13"/><path d="M22 19v9"/><circle cx="22" cy="15" r="1.2" fill="currentColor"/></svg>
-            <div><b>Not medical advice.</b><p>Daybook keeps the record and does the sums. Your team makes the decisions. Daybook is independent, not an NHS service, and its reports work for any NHS or private team. In an emergency, call 999 or 111.</p></div>
-          </div>
+        </figure>
+        <div class="text reveal d1">
+          <p class="kicker">Our story</p>
+          <h2 id="h-story">The questions come when they come. By the appointment, they've gone.</h2>
+          <p>Daybook was made by Mark, living with stage 4 cancer, and his wife Shelley, one problem at a time. Then friends with Crohn's asked for it, and it grew again.</p>
+          <div class="ctas"><a class="btn-ghost" href="story.html">Read our story</a></div>
         </div>
-        <p class="keepline"><b>Yours to keep.</b> Daybook is run by Mark 1 Apps Ltd, a family company with two directors, and you can download everything you have logged at any time.</p>
-        <p style="margin-top: 28px"><a href="privacy.html">Read the privacy policy</a>, written in plain English.</p>
       </div>
     </section>
 
@@ -491,7 +439,7 @@
           <p class="lead">Set it up in a few minutes on a phone, tablet or computer, and invite your care circle when you're ready.</p>
           <div class="ctas">
             <a class="btn" href="#get">Get the app</a>
-            <a class="btn-ghost" href="#try">Try the demo first</a>
+            <a class="btn-ghost" href="#try">Try a demo</a>
           </div>
           <p class="muted">Questions first? Email <a href="mailto:support@mymedicaldaybook.co.uk">support@mymedicaldaybook.co.uk</a> and Mark or Shelley will answer.</p>
         </div>
@@ -512,9 +460,9 @@
     <div class="wrap">
       <a class="lockup" href="#top">
         <img src="icons/icon-96.png" alt="" width="44" height="44">
-        <span><span class="pre">My Medical</span><span class="name">Daybook</span><span class="sr-only">, back to the top</span></span>
+        <span><span class="pre">My Medical</span> <span class="name">Daybook</span><span class="sr-only">, back to the top</span></span>
       </a>
-      <nav aria-label="Legal and support"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="support.html">Support</a><a href="family.html">Meet the Family</a><a href="index.html#get">Get the app</a></nav>
+      <nav aria-label="Legal and support"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="support.html">Support</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="index.html#get">Get the app</a></nav>
       <span class="co"><img src="icons/mark1apps-line-64.png" alt="" width="32" height="28" loading="lazy">Made by Mark 1 Apps Ltd</span>
       <p>Copyright <span data-year>2026</span> Mark 1 Apps Ltd. All rights reserved. Mark 1 Apps Ltd is a company registered in England and Wales, number 17510025. Registered office: 71-75 Shelton Street, London WC2H 9JQ.</p>
       <p>Registered with the Information Commissioner's Office, number ZC275185. Contact: <a href="mailto:support@mymedicaldaybook.co.uk">support@mymedicaldaybook.co.uk</a>.</p>
@@ -522,6 +470,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=47" defer></script>
+  <script src="js/site.js?v=48" defer></script>
 </body>
 </html>

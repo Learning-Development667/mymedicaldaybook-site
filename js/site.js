@@ -280,6 +280,58 @@
     if (iw) ways.insertBefore(iw, ways.firstChild);
   }
 
+  /* On a computer, the browser first (review 2): a carer or clinician at a desk cannot use a phone store button. */
+  var isPhone = /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!isPhone) {
+    $$('.stores').forEach(function (row) { var w = row.querySelector('.store.web'); if (w) row.insertBefore(w, row.firstChild); });
+    var ways2 = $('.ways');
+    var bw = ways2 && $$('.way', ways2).filter(function (w) { return w.querySelector('a[href="https://app.mymedicaldaybook.co.uk/"]'); })[0];
+    if (bw) ways2.insertBefore(bw, ways2.firstChild);
+  }
+
+  /* Who it helps (v4): patients, carers and clinicians as tabs once this script runs; without it all three show. The
+     hero's "I'm..." links and any #for-patients, #for-carers or #clinicians address open the matching tab. */
+  var tablist = $('.whotabs');
+  if (tablist) {
+    var tabs = $$('[role="tab"]', tablist);
+    var pick = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tablist.hidden = false; document.documentElement.classList.add('tabs');
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (ev) {
+        var n = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return; ev.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    var byPanel = function (id) { return tabs.filter(function (t) { return t.getAttribute('aria-controls') === id; })[0]; };
+    var fromHash = function () { var t = byPanel((location.hash || '').slice(1)); if (t) { pick(t); return true; } return false; };
+    if (!fromHash()) pick(tabs[0]);
+    window.addEventListener('hashchange', fromHash);
+    $$('a[href^="#for-"], a[href="#clinicians"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var t = byPanel(a.getAttribute('href').slice(1)); if (!t) return;
+        ev.preventDefault(); pick(t);
+        var who = document.getElementById('who');
+        if (who) who.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+  }
+
+  /* The phone menu closes when a link in it is chosen, or on Escape. */
+  $$('.top .menu').forEach(function (m) {
+    $$('a', m).forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
+    m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+    document.addEventListener('click', function (ev) { if (m.open && !m.contains(ev.target)) m.open = false; });
+  });
+
   /* The year in the footer. */
   $$('[data-year]').forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
 })();
