@@ -663,9 +663,9 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .whopanel .ctas { margin-top: 18px; }
 .whopanel .quote p { font-size: 18px; }
 .whopanel .how { margin-top: 14px; padding: 14px 16px; background: var(--mist); border-radius: 12px; font-size: 17px; }
-.facts { margin: 0 0 12px; padding: 0; list-style: none; }
-.facts li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); font-size: 17px; }
-.facts li:first-child { border-top: 0; padding-top: 0; }
+.factlist { margin: 0 0 12px; padding: 0; list-style: none; }
+.factlist li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); font-size: 17px; }
+.factlist li:first-child { border-top: 0; padding-top: 0; }
 #who .also { margin-top: 34px; }
 .anchor { position: absolute; top: 0; }
 /* the phone menu: a disclosure in the header, under 861px */
@@ -726,3 +726,8 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .text ul.ticks li::before { left: 3px; top: .38em; width: 16px; height: 9px; border-radius: 0; background: none; border-left: 3px solid var(--teal); border-bottom: 3px solid var(--teal); transform: rotate(-45deg); }
 .story-head h1 { margin-bottom: 14px; }
 .centre-ctas { margin-top: 28px; }
+/* review fixes, 2 December 2026: the phone menu stays on screen (and in front of the hero in landscape) */
+.top .wrap { position: relative; }
+.top .menu { position: static; }
+.top .menu-list { right: var(--gutter); top: calc(100% - 4px); min-width: min(250px, calc(100vw - 2 * var(--gutter))); max-height: calc(100svh - 90px); overflow-y: auto; }
+@media (max-height: 500px) { .top { position: relative; z-index: 20; } }

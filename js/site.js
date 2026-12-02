@@ -294,7 +294,7 @@
   var tablist = $('.whotabs');
   if (tablist) {
     var tabs = $$('[role="tab"]', tablist);
-    var pick = function (tab, focus) {
+    var pickTab = function (tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
         t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
@@ -304,20 +304,20 @@
     };
     tablist.hidden = false; document.documentElement.classList.add('tabs');
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('click', function () { pickTab(t); });
       t.addEventListener('keydown', function (ev) {
         var n = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
-        if (n === null) return; ev.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+        if (n === null) return; ev.preventDefault(); pickTab(tabs[(n + tabs.length) % tabs.length], true);
       });
     });
     var byPanel = function (id) { return tabs.filter(function (t) { return t.getAttribute('aria-controls') === id; })[0]; };
-    var fromHash = function () { var t = byPanel((location.hash || '').slice(1)); if (t) { pick(t); return true; } return false; };
-    if (!fromHash()) pick(tabs[0]);
+    var fromHash = function () { var t = byPanel((location.hash || '').slice(1)); if (t) { pickTab(t); return true; } return false; };
+    if (!fromHash()) pickTab(tabs[0]);
     window.addEventListener('hashchange', fromHash);
     $$('a[href^="#for-"], a[href="#clinicians"]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         var t = byPanel(a.getAttribute('href').slice(1)); if (!t) return;
-        ev.preventDefault(); pick(t);
+        ev.preventDefault(); pickTab(t);
         var who = document.getElementById('who');
         if (who) who.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         history.replaceState(null, '', a.getAttribute('href'));
