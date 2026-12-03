@@ -13,6 +13,10 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Our story | My Medical Daybook">
   <meta property="og:image" content="https://mymedicaldaybook.co.uk/media/walk-poster-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A couple walk arm in arm along a frosty farm track towards a lone oak tree at sunrise.">
+  <meta property="og:description" content="Mark was 44 when he was told he had stage 4 cancer. The questions came at all hours and were gone by the appointment, so he and Shelley made Daybook.">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=25">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/site.css?v=26">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},2500);</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the main content</a>
@@ -51,12 +55,12 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="sec story-head" aria-labelledby="h-our">
       <div class="wrap">
         <p class="kicker">Our story</p>
         <h1 id="h-our">Why we made Daybook.</h1>
-        <p class="lead">Mark and Shelley, in their own words. After the story, see what Daybook does and try it for yourself.</p>
+        <p class="lead">Mark, Shelley and Helen, in their own words. After the story, see what Daybook does and try it for yourself.</p>
       </div>
     </section>
 
@@ -67,7 +71,7 @@
           <div class="pic parallax">
             <picture>
               <source type="image/webp" srcset="media/night-800.webp?v=2 800w, media/night-1600.webp?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw">
-              <img src="media/night-1600.jpg?v=2" srcset="media/night-800.jpg?v=2 800w, media/night-1600.jpg?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="A bedside table at night with a lamp, a glass of water, reading glasses, a phone and an open notebook with a pen." width="1600" height="873" loading="lazy">
+              <img fetchpriority="high" src="media/night-1600.jpg?v=2" srcset="media/night-800.jpg?v=2 800w, media/night-1600.jpg?v=2 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="A bedside table at night with a lamp, a glass of water, reading glasses, a phone and an open notebook with a pen." width="1600" height="873">
             </picture>
           </div>
         </figure>
@@ -99,7 +103,7 @@
           <p class="kicker">How it started</p>
           <h2 id="h-list">The worst news of our lives. So we made something with it.</h2>
           <p class="lead">Daybook wasn't planned. It grew one problem at a time.</p>
-          <ol class="grew" tabindex="0" aria-label="How it started, step by step">
+          <ol class="grew" aria-label="How it started, step by step">
             <li><h3>Medicines</h3><p>It started as a way to track my tablets. I still forgot them, so I added Shelley. Her phone gets my reminders too, so she can tell me to take them, or fetch them for me.</p></li>
             <li><h3>Pain</h3><p>Then new pains started. I wanted to ask the nurses and doctors what was causing them, but I'd forget, so I logged them as they happened.</p></li>
             <li><h3>Questions</h3><p>Then we realised Shelley could add her own questions, the ones that came out of our conversations. I've always been dreadful at admin. Shelley has always been the best administrator I know; even our friends ask her to sort theirs. That's when I could see the beginning of Daybook.</p></li>
@@ -109,14 +113,14 @@
             <li><h3>Reports</h3><p>With all of that in one place, it made sense to summarise it. Before each appointment I send it to my nurses and doctors, or print it and take it in: my readings, my week and, most importantly, every question we'd collected.</p></li>
           </ol>
           <p>Then friends with Crohn's asked for it, and it grew again.</p>
-          <p>Daybook doesn't give medical advice, and never will. It's a personal medical journal: what happened, in our own words, kept for the people who need to see it.</p>
+          <p>Daybook doesn't give medical advice. It's a personal medical journal: what happened, in our own words, kept for the people who need to see it.</p>
         </div>
       </div>
       <div class="wrap grid2 shelley">
         <figure class="reveal">
           <div class="pic film-walk">
-            <img src="media/walk-poster-1280.jpg" srcset="media/walk-poster-1280.jpg 1280w, media/walk-poster-1920.jpg 1920w" sizes="(min-width: 900px) 560px, 100vw" alt="A couple in their late fifties walk arm in arm along a frosty farm track towards a lone oak tree at sunrise." width="1280" height="720" loading="lazy">
-            <video class="walk" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-720="media/walk-720.mp4" data-src-1280="media/walk-1280.mp4"></video>
+            <picture><source type="image/webp" srcset="media/walk-poster-1280.webp 1280w, media/walk-poster-1920.webp 1920w" sizes="(min-width: 900px) 560px, 100vw"><img src="media/walk-poster-1280.jpg" srcset="media/walk-poster-1280.jpg 1280w, media/walk-poster-1920.jpg 1920w" sizes="(min-width: 900px) 560px, 100vw" alt="A couple in their late fifties walk arm in arm along a frosty farm track towards a lone oak tree at sunrise." width="1280" height="720" loading="lazy"></picture>
+            <video class="walk" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-720="media/walk-720.mp4?v=2" data-src-1280="media/walk-1280.mp4?v=2"></video>
           </div>
         </figure>
         <div class="text reveal d1">
@@ -146,7 +150,7 @@
             <p>Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, "Oh, I should have asked that."</p>
             <p>Now I can log how I've slept, what I've had to drink, even a mild headache, and start joining the dots. On the days I meditate, go to the gym or use the hot and cold tub, my symptoms often seem less troublesome, and I've got the record to show my team. My questions are there in front of me too.</p>
             <p>For me, having everything in one space is a game changer.</p>
-            <p class="by">Helen<span>, living with Crohn's disease</span></p>
+            <p class="by">Helen<span>, a friend of Mark and Shelley, living with Crohn's disease</span></p>
           </blockquote>
         </div>
         <figure class="reveal d1">
@@ -166,7 +170,7 @@
         <div class="sec-head centre reveal">
           <p class="kicker">What Daybook does</p>
           <h2 id="h-does">Log it. Share it. Take it in.</h2>
-          <p class="lead">For cancer treatment, Crohn's or colitis, and any long-term condition.</p>
+          <p class="lead">What we built for us, you can use for yourself or for someone you care for: through cancer treatment, Crohn's or colitis, or any long-term condition.</p>
         </div>
         <div class="steps3">
           <article class="step3 reveal">
@@ -179,11 +183,11 @@
           </article>
           <article class="step3 reveal d2">
             <div class="shot"><img src="guide/story-9.webp" alt="Notes for the team open in the app, ready to print or save as a PDF." width="780" height="1688" loading="lazy"></div>
-            <div><h3>Take it in</h3><p>Before the appointment, a report with your questions first. Print it, or send it to your team from the app.</p></div>
+            <div><h3>Take it in</h3><p>Before the appointment, a report with your questions on the first page. Print it, or send it to your team from the app.</p></div>
           </article>
         </div>
         <div class="ctas centre-ctas reveal">
-          <a class="btn" href="index.html">See everything Daybook does</a>
+          <a class="btn" href="index.html#track">See how you choose what you track</a>
           <a class="btn-ghost" href="index.html#try">Try a demo</a>
         </div>
       </div>
@@ -191,7 +195,7 @@
 
     <section class="sec" aria-label="Get the app">
       <div class="wrap">
-        <div class="getband reveal inline" role="region" aria-labelledby="gb-s"><div class="gb-head"><img class="gb-icon" src="icons/icon-264.webp" alt="" width="92" height="92"><div><p class="gb-kicker">Your turn</p><h3 class="gb-title" id="gb-s">Start your own Daybook.</h3><p class="gb-line">Log the days in between, then print it or send it to your team from the app.</p></div></div><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=uk.co.mark1apps.daybook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V9.5z"/><path d="M5 9.5a7 7 0 0 1 14 0"/><path d="M8.5 5l-1.5-2.2M15.5 5l1.5-2.2"/><circle cx="9.5" cy="7.2" r=".7" fill="currentColor"/><circle cx="14.5" cy="7.2" r=".7" fill="currentColor"/><path d="M9 18.5v2.5M15 18.5v2.5"/></svg><small>Android · open Beta</small><b>Google Play</b></a><a class="store" href="https://testflight.apple.com/join/4gUcyMJW" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M10.5 4.6h3"/><path d="M10.8 19h2.4"/></svg><small>iPhone · Beta on</small><b>TestFlight</b></a><a class="store web" href="https://app.mymedicaldaybook.co.uk/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><small>Any device</small><b>In your browser</b></a></div><p class="gb-note"><a href="index.html#try">Or try a demo first, no account needed</a></p></div>
+        <div class="getband reveal inline" aria-labelledby="gb-s"><div class="gb-head"><img class="gb-icon" src="icons/icon-264.webp" alt="" width="92" height="92" loading="lazy"><div><p class="gb-kicker">When you're ready</p><h2 class="gb-title" id="gb-s">Start your own Daybook.</h2><p class="gb-line">Log the days in between, then print it or send it to your team from the app.</p></div></div><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=uk.co.mark1apps.daybook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V9.5z"/><path d="M5 9.5a7 7 0 0 1 14 0"/><path d="M8.5 5l-1.5-2.2M15.5 5l1.5-2.2"/><circle cx="9.5" cy="7.2" r=".7" fill="currentColor"/><circle cx="14.5" cy="7.2" r=".7" fill="currentColor"/><path d="M9 18.5v2.5M15 18.5v2.5"/></svg><small>Android · open Beta</small><b>Google Play</b></a><a class="store" href="https://testflight.apple.com/join/4gUcyMJW" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M10.5 4.6h3"/><path d="M10.8 19h2.4"/></svg><small>iPhone · Beta on</small><b>TestFlight</b></a><a class="store web" href="https://app.mymedicaldaybook.co.uk/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><small>Any device</small><b>In your browser</b></a></div><p class="gb-note"><a href="index.html#try">Or try a demo first, no account needed</a></p></div>
       </div>
     </section>
   </main>
@@ -210,6 +214,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=50" defer></script>
+  <script src="js/site.js?v=51" defer></script>
 </body>
 </html>

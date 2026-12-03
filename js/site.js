@@ -1,6 +1,7 @@
 /* My Medical Daybook: the website. Plain JavaScript, no build step, nothing tracked. */
 (function () {
   'use strict';
+  window.siteReady = true; // (review, 3 December 2026) the page's own safety net shows everything if this never arrives
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var APP = 'https://app.mymedicaldaybook.co.uk/';
   var BRIDGE = 'https://care-log-bridge.markbrown667.workers.dev';
@@ -85,7 +86,7 @@
   var STEP_MS = 9000; // (review: 2.8 s was 430 words a minute) nine seconds a step, and only once Play is pressed
   var gphone = $('#g-phone');
   if (gphone) {
-    var gimg = $('#g-img'), gring = $('#g-ring'), gstep = $('#g-step'), gcap = $('#g-cap'), gintro = $('#g-intro'), glist = $('#g-list'), gchips = $('#g-chips'), gplay = $('#g-play');
+    var gsay = $('#g-say'), gimg = $('#g-img'), gring = $('#g-ring'), gstep = $('#g-step'), gcap = $('#g-cap'), gintro = $('#g-intro'), glist = $('#g-list'), gchips = $('#g-chips'), gplay = $('#g-play');
     var show = function (i) {
       var t = G.topic; if (!t) return;
       G.i = (i + t.steps.length) % t.steps.length;
@@ -93,15 +94,16 @@
       gimg.src = 'guide/' + st.file;
       gimg.alt = st.caption;
       var next = t.steps[(G.i + 1) % t.steps.length];
-      if (next && next.file !== st.file) { var pre = new Image(); pre.src = 'guide/' + next.file; }
+      if (G.playing && next && next.file !== st.file) { var pre = new Image(); pre.src = 'guide/' + next.file; }
       if (st.tap) { gring.hidden = false; gring.style.left = (st.tap.x * 100) + '%'; gring.style.top = (st.tap.y * 100) + '%'; } else { gring.hidden = true; }
       gstep.textContent = 'Step ' + (G.i + 1) + ' of ' + t.steps.length;
       gcap.textContent = st.caption;
+      if (gsay) gsay.textContent = gstep.textContent + '. ' + st.caption;
       $$('li', glist).forEach(function (li, k) { li.classList.toggle('is-current', k === G.i); });
     };
-    var stop = function () { G.playing = false; clearInterval(G.timer); G.timer = 0; gplay.textContent = 'Play'; gplay.setAttribute('aria-pressed', 'false'); };
+    var stop = function () { G.playing = false; clearInterval(G.timer); G.timer = 0; gplay.textContent = 'Play'; };
     var play = function () {
-      G.playing = true; gplay.textContent = 'Pause'; gplay.setAttribute('aria-pressed', 'true');
+      G.playing = true; gplay.textContent = 'Pause';
       clearInterval(G.timer);
       G.timer = setInterval(function () { if (!G.visible || document.hidden) return; show(G.i + 1); }, STEP_MS);
     };
@@ -109,20 +111,20 @@
       G.topic = t; G.i = 0;
       $$('button', gchips).forEach(function (b) {
         var on = b.getAttribute('data-topic') === t.key;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
         /* in the sideways row on a phone, bring the chosen topic into view without moving the page */
         if (on && gchips.scrollWidth > gchips.clientWidth) gchips.scrollTo({ left: Math.max(0, b.offsetLeft - gchips.offsetLeft - 16), behavior: reduced ? 'auto' : 'smooth' });
       });
       gintro.textContent = t.intro || '';
       glist.innerHTML = '';
-      t.steps.forEach(function (st, i) { var li = document.createElement('li'); li.textContent = st.caption; li.addEventListener('click', function () { stop(); show(i); }); glist.appendChild(li); });
+      t.steps.forEach(function (st, i) { var li = document.createElement('li'), sb = document.createElement('button'); sb.type = 'button'; sb.className = 'gstepbtn'; sb.textContent = st.caption; sb.addEventListener('click', function () { stop(); show(i); }); li.appendChild(sb); glist.appendChild(li); });
       show(0);
       stop(); // (review) the guide waits for Play; it never moves on by itself
     };
     var load = function () {
       return fetch('guide/guide.json?v=44').then(function (r) { if (!r.ok) throw new Error('guide ' + r.status); return r.json(); });
     };
-    load().then(function (d) {
+    var boot = function () { load().then(function (d) {
       G.data = d;
       gchips.innerHTML = '';
       var order = ['story'].concat(d.topics.map(function (t) { return t.key; }).filter(function (k) { return k !== 'story'; }));
@@ -130,13 +132,18 @@
         var t = d.topics.filter(function (x) { return x.key === key; })[0]; if (!t) return;
         var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-topic', t.key); b.setAttribute('aria-pressed', 'false'); b.textContent = t.title;
         b.addEventListener('click', function () { openTopic(t); });
+        b.addEventListener('keydown', function (ev) {
+          var bs = $$('button', gchips), k = bs.indexOf(b);
+          var n = ev.key === 'ArrowRight' ? k + 1 : ev.key === 'ArrowLeft' ? k - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? bs.length - 1 : null;
+          if (n === null) return; ev.preventDefault(); var to = bs[(n + bs.length) % bs.length]; bs.forEach(function (x) { x.tabIndex = x === to ? 0 : -1; }); to.focus();
+        });
         gchips.appendChild(b);
       });
-      var gall = $('#g-all');
-      if (gall && window.matchMedia && window.matchMedia('(min-width: 820px)').matches) gall.open = true;
       var first = d.topics.filter(function (x) { return x.key === 'story'; })[0] || d.topics[0];
       openTopic(first, true);
-    }).catch(function (e) { gcap.textContent = 'The guide needs a connection. Try again when you have signal.'; gchips.innerHTML = ''; });
+    }).catch(function (e) { gcap.textContent = 'The guide needs a connection. Try again when you have signal.'; gchips.innerHTML = ''; }); };
+    /* (review, 3 December 2026) the walk-through and its first pictures load only when the guide comes near */
+    if (io) { var gio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { gio.disconnect(); boot(); } }, { rootMargin: '900px 0px' }); gio.observe(gphone); } else boot();
     $('#g-prev').addEventListener('click', function () { stop(); show(G.i - 1); });
     $('#g-next').addEventListener('click', function () { stop(); show(G.i + 1); });
     gplay.addEventListener('click', function () { if (G.playing) stop(); else { show(G.i + 1); play(); } });
@@ -320,6 +327,7 @@
         ev.preventDefault(); pickTab(t);
         var who = document.getElementById('who');
         if (who) who.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        t.focus({ preventScroll: true });
         history.replaceState(null, '', a.getAttribute('href'));
       });
     });
@@ -330,8 +338,18 @@
     $$('a', m).forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
     m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
     document.addEventListener('click', function (ev) { if (m.open && !m.contains(ev.target)) m.open = false; });
+    m.addEventListener('focusout', function (ev) { if (m.open && ev.relatedTarget && !m.contains(ev.relatedTarget)) m.open = false; });
   });
 
   /* The year in the footer. */
   $$('[data-year]').forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
+
+  /* (review, 3 December 2026) in the rows that scroll sideways, whatever has keyboard focus comes into view */
+  $$('.packs, .gchips, .whotabs').forEach(function (row) {
+    row.addEventListener('focusin', function (ev) {
+      if (row.scrollWidth <= row.clientWidth) return;
+      var it = ev.target.closest('.pack, .chip, button') || ev.target;
+      it.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
 })();

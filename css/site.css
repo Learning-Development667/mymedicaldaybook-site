@@ -244,7 +244,7 @@ html.js .reveal.d1 { transition-delay: .08s; } html.js .reveal.d2 { transition-d
 .glist li { padding-left: 4px; cursor: pointer; }
 .glist li.is-current { color: var(--teal); font-weight: 600; }
 .glist li::marker { color: var(--muted); }
-@media (min-width: 820px) { .guide { grid-template-columns: 380px 1fr; grid-template-areas: "phone chips" "phone words"; grid-template-rows: auto 1fr; } .gphone { margin: 0; } .gall summary { display: none; } }
+@media (min-width: 820px) { .guide { grid-template-columns: 380px 1fr; grid-template-areas: "phone chips" "phone words"; grid-template-rows: auto 1fr; } .gphone { margin: 0; } }
 
 /* the reports: real pages, fanned out */
 .rchips { margin-bottom: 26px; }
@@ -702,12 +702,8 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
   /* the reports: page one of each on a phone; the rest open from it */
   .pages .page:nth-child(n+2) { display: none; }
   .pages, .pages[data-n="3"] { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
-  /* How it started: the seven steps as a sideways row */
-  .story-end .grew { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scroll-padding-inline: var(--gutter); }
-  .story-end .grew li { flex: 0 0 82%; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 16px 62px; }
-  .story-end .grew li::before { left: 14px; top: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .packs, .story-end .grew { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .packs { scroll-behavior: auto; } }
 /* review 2: a quiet link under each band is a full 44px target */
 .gb-note a, .softcta a { display: inline-block; padding-block: 12px; }
 @media (min-width: 760px) { .seats:not(.one) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -733,3 +729,60 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 @media (max-height: 500px) { .top { position: relative; z-index: 20; } }
 /* Shelley's own words (3 December 2026): on a wide screen the walking film stays beside them as they scroll */
 @media (min-width: 900px) { .grid2.shelley:has(.quote) { align-items: start; } .grid2.shelley:has(.quote) > figure { position: sticky; top: 110px; } }
+/* review fixes, 3 December 2026 (the website review Mark approved) */
+/* a link inside a sentence stays in the sentence (WCAG 2.5.8 exempts inline links); the band's quiet link keeps 44px */
+.sec .muted a, .madeby a, .trustline a { display: inline; min-height: 0; padding-block: 0; line-height: inherit; }
+/* the three demo cards and the three ways in end level, their buttons on one line */
+.packs { align-items: stretch; }
+.pack { display: flex; flex-direction: column; align-self: stretch; }
+.pack .pb { display: flex; flex-direction: column; flex: 1; }
+.pack .go { margin-top: auto; align-self: flex-start; }
+.step3 { align-self: stretch; }
+@media (min-width: 900px) { .ways { align-items: stretch; } }
+.way { grid-template-rows: auto auto auto 1fr; }
+.way > :last-child { align-self: end; }
+@media (max-width: 819px) { .packs { scroll-snap-type: x proximity; } }
+/* focus shows on the dark bands too */
+.band :focus-visible, footer :focus-visible, .getband :focus-visible { outline-color: #FFFFFF; }
+.gchips:focus-within { -webkit-mask-image: none; mask-image: none; }
+/* the hero's words arrive at once: a short fade, no wait, no blur */
+.hero-in { animation: heroFade .4s ease-out both; }
+@keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
+.hero-what { font-size: 18px; background: color-mix(in srgb, var(--paper) 78%, transparent); border-radius: 14px; padding: 10px 16px; text-shadow: none; max-width: 34em; }
+/* Who it helps: the short tab names on a small phone, three tabs in one row */
+.whotabs .ts { display: none; }
+@media (max-width: 520px) {
+  .whotabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; gap: 6px; }
+  .whotabs button { padding: 0 6px; font-size: 16px; white-space: normal; }
+  .whotabs .tl { display: none; }
+  .whotabs .ts { display: inline; }
+}
+/* the hero's who picker: one choice a row on a small phone */
+@media (max-width: 480px) {
+  .who-pick { grid-template-columns: 1fr; }
+  .who-pick a { display: block; position: relative; min-height: 52px; padding: 14px calc(var(--gutter) + 28px) 14px var(--gutter); border-left: 0; border-top: 1px solid rgba(255, 255, 255, .22); text-align: left; font-weight: 600; line-height: 1.4; }
+  .who-pick a:first-child { border-top: 0; }
+  .who-pick a > * { display: inline; }
+  .who-pick a::after { content: ""; position: absolute; right: calc(var(--gutter) + 4px); top: 50%; width: 9px; height: 9px; margin-top: -5px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  .who-pick small { font-weight: 600; font-size: inherit; opacity: 1; }
+}
+.rtap { text-align: left; margin: 8px 0 0; }
+@media (min-width: 980px) { .getband .stores { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; max-width: 340px; margin-left: auto; width: 100%; } .getband .store { width: 100%; } }
+/* the guide on a wide screen: the phone stays in view, and the steps in words fold away as on a phone */
+@media (min-width: 820px) { .gphone { position: sticky; top: 100px; align-self: start; } }
+.quote { border-radius: 4px var(--r) var(--r) 4px; }
+.whopanel .quote { background: none; padding: 4px 0 4px 22px; border-radius: 0; box-shadow: none; }
+/* a phone reads down the left edge; centred lines are kept for a wide screen */
+@media (max-width: 819px) { .madeby, .trustline, .swipehint, .trynote, .centre-ctas { text-align: left; justify-content: flex-start; } }
+@media (min-width: 820px) { .centre-ctas { justify-content: center; } .rtap { text-align: center; } }
+.story-end + .sec .getband.inline, .sec[aria-label="Get the app"] .getband.inline { margin-top: 0; }
+@media (max-height: 500px) { .gphone { width: min(350px, calc((100svh - 40px) * 390 / 844)); } }
+/* the chips added by a person are marked by more than colour */
+.tilechips li.own::before, .text ul.tilechips li.own::before { content: "+ "; position: static; width: auto; height: auto; background: none; font-weight: 700; }
+.chipkey { color: var(--muted); font-size: 16px; margin: 0 0 8px; }
+/* the steps in words are buttons that read as a list */
+.glist li { cursor: auto; padding-left: 4px; }
+.gstepbtn { display: block; width: 100%; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+.gstepbtn:hover { color: var(--teal); }
+.glist li.is-current .gstepbtn { color: var(--teal); font-weight: 600; }
