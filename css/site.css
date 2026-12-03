@@ -786,3 +786,14 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .gstepbtn { display: block; width: 100%; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
 .gstepbtn:hover { color: var(--teal); }
 .glist li.is-current .gstepbtn { color: var(--teal); font-weight: 600; }
+
+/* The scroll cue under the first screen (3 December 2026, Mark: nothing told someone who is none of the three that there is more below).
+   The painting stops short so the cue always shows, and the next section starts under it. The arrow bobs three times, then rests. */
+.hero { min-height: min(calc(100vh - 72px - 64px), 860px); min-height: min(calc(100svh - 72px - 64px), 860px); }
+.peekcue { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 64px; padding: 10px var(--gutter); color: var(--ink); text-decoration: none; font: 600 18px/1.25 var(--body); background: var(--page); border-bottom: 1px solid var(--line); }
+.peekcue small { display: block; font-weight: 500; font-size: 16px; color: var(--slate); }
+.peekcue .arr { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--btn-fill); animation: cuebob 1.6s ease-in-out 1.2s 3; }
+.peekcue:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.peekcue:focus-visible { outline: 3px solid var(--teal); outline-offset: -5px; }
+@keyframes cuebob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .peekcue .arr { animation: none; } }
