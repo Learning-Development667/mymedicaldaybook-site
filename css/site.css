@@ -797,3 +797,7 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .peekcue:focus-visible { outline: 3px solid var(--teal); outline-offset: -5px; }
 @keyframes cuebob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .peekcue .arr { animation: none; } }
+
+/* 4 December 2026: an advisor's own picture in the round frame in place of initials (Frank's profile picture) */
+.seat .mono.photo { overflow: hidden; background: var(--surface); }
+.seat .mono.photo picture, .seat .mono.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
