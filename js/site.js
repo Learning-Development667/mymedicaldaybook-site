@@ -11,9 +11,9 @@
 
   /* The opening clip, the app's own opener: plays once over its first frame and rests on its last.
      With motion reduced, or where autoplay is refused, the still stays. */
-  var hero = $('.hero .film');
+  var hero = $('.hero .film, .h5 .film');
   var clip = hero && hero.querySelector('video');
-  if (clip && !reduced) {
+  if (clip && !reduced && !($('.h5') && window.matchMedia('(max-width: 820px)').matches)) { // (v5) on a phone the new hero shows the still only
     clip.addEventListener('playing', function () { hero.classList.add('playing'); }, { once: true });
     var go = function () { var p = clip.play(); if (p && p.catch) { p.catch(function () { /* the still stays */ }); } };
     /* (review, 22 November 2026) the clip waits for the page to finish loading, and is left out on Save-Data or a slow
@@ -149,6 +149,28 @@
     gplay.addEventListener('click', function () { if (G.playing) stop(); else { show(G.i + 1); play(); } });
     gphone.addEventListener('click', function () { if (G.playing) stop(); else play(); });
     if (io) { new IntersectionObserver(function (entries) { entries.forEach(function (e) { G.visible = e.isIntersecting; }); }, { threshold: 0.3 }).observe(gphone); } else { G.visible = true; }
+  }
+
+  /* (v5, 5 December 2026) See it work: four things, a few steps each, chosen with buttons (Mark: a feel for it, not the
+     whole app; no chips). The pictures are the Guide's own frames; nothing moves on by itself. */
+  var swp = $('#sw-picks');
+  if (swp) {
+    var SW = [
+      [['checkin-1', 'Twice a day, a morning check-in and an evening one. Tap the row when it says Due now.'], ['checkin-2', 'One question a screen. Slide to the score, then when you went to bed and woke up: Daybook works out the hours.'], ['checkin-5', 'Pain right now, from 0 to 10: as you slide it says mild, moderate or severe.'], ['checkin-7', 'The review: every answer, tap one to change it, then Save.']],
+      [['reading-1', 'On Today, tap Vitals. The other tiles log pain, a drink, food, a note, sleep and more the same way.'], ['reading-2', 'Type the readings you have. Any box can be left empty, and the time is filled in for you.'], ['reading-4', 'Saved. It is on the timeline for the day, and the Reports charts have it too.']],
+      [['question-1', 'Something to ask at the next appointment? Tap Question for the team on Today.'], ['question-2', "Type it, or Tap to speak, and say which team it is for. It goes to the top of that team's report."], ['question-4', 'Every question still waiting, from any date, until the team has dealt with it.'], ['question-5', 'Every open question heads Notes for the team. Record or write the answer, then mark it answered.']],
+      [['reports-4', 'Choose the period, then Send to the team, Preview or Save as PDF.'], ['reports-5', 'Pick who it goes to, from your saved contacts.'], ['reports-7', 'Preview shows the pages exactly as they print.']]
+    ];
+    var swt = 0, swi = 0, swImg = $('#sw-img'), swCap = $('#sw-cap'), swCount = $('#sw-count'), swBtns = $$('button', swp);
+    var swShow = function () {
+      var st = SW[swt][swi];
+      swImg.src = 'guide/' + st[0] + '.webp'; swImg.alt = 'Daybook screen. ' + st[1];
+      swCap.textContent = st[1]; swCount.textContent = 'Step ' + (swi + 1) + ' of ' + SW[swt].length;
+      swBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === swt ? 'true' : 'false'); });
+    };
+    swBtns.forEach(function (b, k) { b.addEventListener('click', function () { swt = k; swi = 0; swShow(); }); });
+    $('#sw-prev').addEventListener('click', function () { swi = (swi + SW[swt].length - 1) % SW[swt].length; swShow(); });
+    $('#sw-next').addEventListener('click', function () { swi = (swi + 1) % SW[swt].length; swShow(); });
   }
 
   /* The reports: one set of pages at a time. */
