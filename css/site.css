@@ -959,3 +959,5 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 /* How it works, 11 December 2026 (Mark): the report page as big as the phones beside it, so its detail shows; the Pain report */
 @media (min-width: 820px) { .v5 .how5 .sheet { width: min(100%, 360px); transform: rotate(-1.5deg); } }
 @media (max-width: 819px) { .v5 .how5 .sheet { width: 140px; } .v5 .how5 figure:has(.sheet) { grid-template-columns: 140px minmax(0, 1fr); } }
+/* 11 December 2026, Mark's pen note: the name sits down in the open sky, centred between the header and the cards (wide screens) */
+@media (min-width: 821px) { .v5 .h5-name { grid-row: 1 / 3; align-self: center; padding-top: 120px; padding-bottom: 0; } }
