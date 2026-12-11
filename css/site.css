@@ -918,3 +918,12 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 }
 @media (max-width: 380px) { .v5 .sw5-row { grid-template-columns: auto minmax(0, 1fr) auto; } .v5 .sw5-arrow { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .v5 .picks5 button { transition: none; } .v5 .picks5 button:hover { transform: none; } }
+
+/* v5 preview, 11 December 2026: long-term conditions first. The three-word promise in the hero, Who it helps for patients and carers in two columns, and the clinicians in a part of their own (Careology's split, in our words) */
+.v5 .h5-promise { font-family: var(--head); font-weight: 600; font-size: clamp(19px, 2vw, 23px); margin-top: 6px; color: var(--paper-teal); letter-spacing: .02em; }
+.v5 .who5.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v5 .clin5 { columns: 2; column-gap: clamp(28px, 4vw, 56px); max-width: 1080px; }
+.v5 .clin5 li { break-inside: avoid; }
+.v5 .clin5 li:first-child { border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); padding-top: 10px; }
+@media (max-width: 819px) { .v5 .who5.two, .v5 .clin5 { grid-template-columns: minmax(0, 1fr); columns: 1; } .v5 .clin5 li:first-child { border-top: 0; padding-top: 0; } }
+@media (max-width: 819px) { .v5 .h5-for, .v5 .h5-promise { text-shadow: 0 0 10px rgba(246, 244, 239, .95), 0 0 3px rgba(246, 244, 239, .95); } }
