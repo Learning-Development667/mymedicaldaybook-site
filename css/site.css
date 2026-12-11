@@ -927,9 +927,7 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 @media (max-width: 819px) { .v5 .who5.two, .v5 .clin5 { grid-template-columns: minmax(0, 1fr); columns: 1; } .v5 .clin5 li:first-child { border-top: 0; padding-top: 0; } }
 @media (max-width: 819px) { .v5 .h5-for { text-shadow: 0 0 10px rgba(246, 244, 239, .95), 0 0 3px rgba(246, 244, 239, .95); } }
 
-/* v5 preview, 11 December 2026: audience tags, one featured voice with her photo, and the footer links in columns */
-.v5 .tag5 { display: inline-block; width: max-content; max-width: 100%; justify-self: start; align-self: flex-start; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--teal-fill); color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-.v5 .tag5.pro { background: var(--navy5); box-shadow: inset 0 0 0 1px rgba(92, 195, 201, .55); }
+/* v5 preview, 11 December 2026: one featured voice with her photo, and the footer links in columns */
 .v5 .q5feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; margin-bottom: clamp(36px, 5vw, 60px); }
 .v5 .q5pic { margin: 0; rotate: -3deg; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); aspect-ratio: 4 / 5; }
 .v5 .q5pic img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; display: block; }
@@ -949,3 +947,20 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .v5 footer .fcols nav { display: flex; flex-direction: column; gap: 0; }
 .v5 footer .fcols h2 { font-family: var(--head); font-size: 20px; color: #FFFFFF; margin: 0 0 4px; }
 @media (max-width: 519px) { .v5 footer .fcols { grid-template-columns: repeat(2, max-content); } }
+
+/* v5 preview, 11 December 2026 (later): the hero says what Daybook is and offers one next step; the three dark cards are gone, so the painting fades to paper, not navy. How it works without numbers, its three cards level */
+.v5 .h5::before { background: linear-gradient(to bottom, rgba(246, 244, 239, .92) 0%, rgba(246, 244, 239, .84) 46%, rgba(246, 244, 239, .35) 78%, rgba(246, 244, 239, 0) 100%); }
+.v5 .h5-line { max-width: 40em; margin: 18px auto 0; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.5; color: var(--paper-ink); }
+.v5 .h5-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin-top: 26px; padding-bottom: 40px; }
+.v5 .h5-ctas .btn-ghost { color: var(--paper-teal); border-color: var(--paper-teal); background: rgba(255, 255, 255, .7); }
+.v5 .sub5 { font-weight: 600; color: var(--ink); margin: 0 0 6px; font-size: 18px; }
+@media (min-width: 820px) {
+  .v5 .how5 { grid-template-rows: auto auto; align-items: stretch; }
+  .v5 .how5 figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .v5 .how5 .shot, .v5 .how5 .sheet { align-self: start; }
+}
+@media (max-width: 819px) {
+  .v5 .h5 .film::after { background: linear-gradient(to bottom, rgba(246, 244, 239, .92) 0%, rgba(246, 244, 239, .86) 68%, rgba(246, 244, 239, .5) 88%, var(--paper) 100%); }
+  .v5 .h5-name { padding-bottom: 0; }
+  .v5 .h5-line { text-shadow: 0 0 10px rgba(246, 244, 239, .95), 0 0 3px rgba(246, 244, 239, .95); }
+}
