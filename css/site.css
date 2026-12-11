@@ -927,3 +927,26 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .v5 .clin5 li:first-child { border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); padding-top: 10px; }
 @media (max-width: 819px) { .v5 .who5.two, .v5 .clin5 { grid-template-columns: minmax(0, 1fr); columns: 1; } .v5 .clin5 li:first-child { border-top: 0; padding-top: 0; } }
 @media (max-width: 819px) { .v5 .h5-for, .v5 .h5-promise { text-shadow: 0 0 10px rgba(246, 244, 239, .95), 0 0 3px rgba(246, 244, 239, .95); } }
+
+/* v5 preview, 11 December 2026: a few touches from looking at other health sites (never copied): audience tags, one featured voice with her photo, and the footer links in columns */
+.v5 .tag5 { display: inline-block; width: max-content; max-width: 100%; justify-self: start; align-self: flex-start; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--teal-fill); color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.v5 .tag5.pro { background: var(--navy5); box-shadow: inset 0 0 0 1px rgba(92, 195, 201, .55); }
+.v5 .q5feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; margin-bottom: clamp(36px, 5vw, 60px); }
+.v5 .q5pic { margin: 0; rotate: -3deg; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); aspect-ratio: 4 / 5; }
+.v5 .q5pic img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; display: block; }
+.v5 .q5card { margin: 0 0 0 -48px; position: relative; padding: clamp(22px, 3vw, 36px); border-radius: 18px; background: var(--paper); box-shadow: 0 18px 40px rgba(0, 0, 0, .3); border-top: 5px solid var(--teal-fill); }
+.v5 .q5card p { color: var(--paper-ink); font-family: var(--head); font-weight: 600; font-size: clamp(21px, 2.1vw, 27px); line-height: 1.3; }
+.v5 .q5card .role { font-family: var(--body, Inter, sans-serif); font-size: 15px; color: var(--paper-teal); margin-bottom: 10px; }
+.v5 .q5card .by { font-family: var(--body, Inter, sans-serif); font-size: 17px; margin-top: 16px; color: var(--paper-ink); }
+.v5 .q5card .by span { color: var(--paper-slate); font-weight: 400; }
+.v5 .q5.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 819px) {
+  .v5 .q5feat { grid-template-columns: minmax(0, 1fr); }
+  .v5 .q5pic { aspect-ratio: 16 / 10; rotate: -2deg; margin: 0 8px; }
+  .v5 .q5card { margin: -36px 0 0; }
+  .v5 .q5.two { grid-template-columns: minmax(0, 1fr); }
+}
+.v5 footer .fcols { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px clamp(36px, 6vw, 88px); }
+.v5 footer .fcols nav { display: flex; flex-direction: column; gap: 0; }
+.v5 footer .fcols h2 { font-family: var(--head); font-size: 20px; color: #FFFFFF; margin: 0 0 4px; }
+@media (max-width: 519px) { .v5 footer .fcols { grid-template-columns: repeat(2, max-content); } }

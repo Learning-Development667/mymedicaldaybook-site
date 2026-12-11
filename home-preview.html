@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=31">
+  <link rel="stylesheet" href="css/site.css?v=32">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mymedicaldaybook.co.uk/#website","url":"https://mymedicaldaybook.co.uk/","name":"My Medical Daybook","alternateName":"Daybook","description":"Your companion between appointments.","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://mymedicaldaybook.co.uk/#org","name":"Mark 1 Apps Ltd","url":"https://mymedicaldaybook.co.uk/","logo":"https://mymedicaldaybook.co.uk/icons/icon-512.png"}]}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},2500);</script>
 </head>
@@ -189,13 +189,21 @@
     <section class="sec voices5" aria-labelledby="h-voices">
       <div class="wrap">
         <h2 id="h-voices" class="reveal">What people say.</h2>
-        <div class="q5">
-          <blockquote class="reveal">
+        <div class="q5feat">
+          <figure class="q5pic reveal">
+            <picture>
+              <source type="image/webp" srcset="media/helen-800.webp 800w, media/helen-1600.webp 1600w" sizes="(min-width: 900px) 440px, 90vw">
+              <img src="media/helen-800.jpg" srcset="media/helen-800.jpg 800w, media/helen-1600.jpg 1600w" sizes="(min-width: 900px) 440px, 90vw" alt="Helen, smiling, wrapped in a white robe with a mug of tea beside a steaming hot tub in a frosty garden at sunrise." width="800" height="437" loading="lazy">
+            </picture>
+          </figure>
+          <blockquote class="q5card reveal d1">
             <p class="role">A patient</p>
             <p>"Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, 'Oh, I should have asked that.' &hellip; My questions are there in front of me too."</p>
             <p class="by">Helen<span>, a friend of Mark and Shelley, living with Crohn's disease</span></p>
           </blockquote>
-          <blockquote class="reveal d1">
+        </div>
+        <div class="q5 two">
+          <blockquote class="reveal">
             <p class="role">A carer</p>
             <p>"I can keep track of what's happening with Mark without us having the same cancer conversation every time, so when we're together we can talk about other things. But there's always enough in the app that I can see when they might need extra help, and I can just ask Shelley what I need to do."</p>
             <p class="by">Hayley<span>, Mark and Shelley's friend</span></p>
@@ -307,8 +315,8 @@
     <section class="sec" id="who" aria-labelledby="h-who">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">Who it helps</p>
-          <h2 id="h-who">For patients, family and friends.</h2>
+          <p class="tag5">For patients, family and friends</p>
+          <h2 id="h-who">Keep the whole story, and the people who help in the loop.</h2>
         </div>
         <div class="who5 two">
           <div class="reveal" id="for-patients">
@@ -354,9 +362,9 @@
     <section class="sec solid" id="clinicians" aria-labelledby="h-clin">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">For healthcare professionals</p>
-          <h2 id="h-clin">For nurses, doctors and therapists.</h2>
-          <p class="lead">What reaches you when a patient shares their Daybook, and what it does not do.</p>
+          <p class="tag5 pro">For healthcare professionals</p>
+          <h2 id="h-clin">The weeks between appointments, read in a minute.</h2>
+          <p class="lead">For nurses, doctors and therapists: what reaches you when a patient shares their Daybook, and what it does not do.</p>
         </div>
         <ul class="factlist clin5 reveal d1">
               <li><b>What reaches you:</b> a PDF by email from reporting@mymedicaldaybook.co.uk, in the name of whoever sent it (your patient, or a family member they gave full access), with the sender copied in, or pages they print and bring. Nothing to install or sign in to.</li>
@@ -484,7 +492,11 @@
         <img src="icons/icon-96.png" alt="" width="44" height="44">
         <span><span class="pre">My Medical</span> <span class="name">Daybook</span><span class="sr-only">, back to the top</span></span>
       </a>
-      <nav aria-label="Legal and help"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="index.html#get">Get the app</a></nav>
+      <div class="fcols">
+        <nav aria-label="Daybook"><h2>Daybook</h2><a href="#does">How it works</a><a href="#try">Try a demo</a><a href="#get">Get the app</a><a href="help.html">Help</a></nav>
+        <nav aria-label="About us"><h2>About us</h2><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="support-daybook.html">Support Daybook</a></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></nav>
+      </div>
       <span class="co"><img src="icons/mark1apps-line-64.png" alt="" width="32" height="28" loading="lazy">Made by Mark 1 Apps Ltd</span>
       <p>Copyright <span data-year>2026</span> Mark 1 Apps Ltd. All rights reserved. Mark 1 Apps Ltd is a company registered in England and Wales, number 17510025. Registered office: 71-75 Shelton Street, London WC2H 9JQ.</p>
       <p>Registered with the Information Commissioner's Office, number ZC275185. Contact: <a href="mailto:support@mymedicaldaybook.co.uk">support@mymedicaldaybook.co.uk</a>.</p>
