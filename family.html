@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=43">
+  <link rel="stylesheet" href="css/site.css?v=46">
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},2500);</script>
 </head>
 <body>
@@ -40,14 +40,18 @@
         <a class="navlink" href="index.html#does">How it works</a>
         <a class="navlink" href="index.html#who">Who it helps</a>
         <a class="navlink" href="index.html#reports">The reports</a>
-        <a class="navlink" href="story.html">Our story</a>
-        <a class="navlink family" href="family.html" aria-current="page"><span class="long">Meet the Family</span><span class="short">Family</span></a>
+        <details class="aboutnav here">
+          <summary>About us <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="about-list">
+            <a href="story.html">Our story</a><a href="family.html" aria-current="page">Meet the Family</a><a href="thanks.html">With thanks</a>
+          </div>
+        </details>
         <a class="navlink support" href="support-daybook.html">Support Daybook</a>
         <a class="navlink keep" href="index.html#try">Try a demo</a>
         <details class="menu">
           <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="menu-list">
-            <a href="index.html#does">How it works</a><a href="index.html#try">Try a demo</a><a href="index.html#track">Choose what you track</a><a href="index.html#who">Who it helps</a><a href="index.html#reports">The reports</a><a href="index.html#guide">See it work</a><a href="story.html">Our story</a><a href="family.html" aria-current="page">Meet the Family</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a>
+            <a href="index.html#does">How it works</a><a href="index.html#try">Try a demo</a><a href="index.html#track">Choose what you track</a><a href="index.html#who">Who it helps</a><a href="index.html#reports">The reports</a><a href="index.html#guide">See it work</a><a href="story.html">Our story</a><a href="family.html" aria-current="page">Meet the Family</a><a href="thanks.html">With thanks</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a>
           </div>
         </details>
         <a class="btn" href="index.html#get">Get the app</a>
@@ -71,7 +75,6 @@
         <a href="#advisors"><span class="n">2</span>Board of Advisors</a>
         <a href="#ambassadors"><span class="n">3</span>Our Ambassadors</a>
         <a href="#press"><span class="n">4</span>Press and Media</a>
-        <a href="#thanks"><span class="n">5</span>With thanks</a>
       </div>
     </nav>
 
@@ -190,64 +193,6 @@
       </div>
     </section>
 
-    <section class="fam-sec" id="thanks" aria-labelledby="h-thanks">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="kicker">With thanks</p>
-          <h2 id="h-thanks">Made by Mark and Shelley, but never on our own.</h2>
-          <p class="lead">These are the people, and the work, that Daybook stands on.</p>
-        </div>
-        <div class="seats thx">
-          <article class="seat reveal">
-            <h3>Our adviser</h3>
-            <p><a href="#advisors">Frank E. Ritter</a> teaches human-computer interaction at Penn State and sits on our Board of Advisors. He has shared his research on making apps attractive and easy to use, and he brought Daybook to his students.</p>
-          </article>
-          <article class="seat reveal d1">
-            <h3>Frank's graduate class at Penn State</h3>
-            <p>In autumn 2026, Frank's graduate class in human-computer interaction, at the College of Information Sciences and Technology, took Daybook as the case for their final exam. Each student set out how they would design and test an app like it, step by step, starting with its biggest risks.</p>
-            <p>Their answers gave us ideas we have built since, including a one-tap way to log a rough morning or evening when you are too unwell for a full check-in, and a check that reminders really reach people's phones. Thank you, all of you.</p>
-          </article>
-          <article class="seat reveal">
-            <h3>The people who shaped it</h3>
-            <ul>
-              <li><b>Helen</b>, who asked whether Daybook could work for Crohn's disease, which is how it grew beyond cancer</li>
-              <li><b>Hayley</b>, the first friend in Mark's care circle, who showed us what a friend needs to see, and what they don't</li>
-              <li><b>Rob</b>, who told us when Daybook was hard to read and saw it put right, and who shared what living with long-term pain is like</li>
-              <li><b>Carmen Kane</b>, for looking at Daybook's reports through a therapist's eyes</li>
-              <li><b>Everyone who tested Daybook in its Beta</b>, who told us what was wrong and asked for what was missing. Much of Daybook today was their idea.</li>
-            </ul>
-          </article>
-          <article class="seat reveal d1">
-            <h3>The data behind it</h3>
-            <ul>
-              <li><b>Food tags and estimates:</b> CoFID 2021, McCance and Widdowson's The Composition of Foods Integrated Dataset, Public Health England, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3</a></li>
-              <li><b>Scanned barcodes:</b> product names and label figures from <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database Licence</a> by its contributors</li>
-              <li><b>Barcodes Open Food Facts does not know:</b> FoodData Central, US Department of Agriculture</li>
-              <li><b>Gentle exercises:</b> NHS Live Well sitting, flexibility and strength exercises, and Memorial Sloan Kettering Cancer Center's chair exercises</li>
-            </ul>
-          </article>
-          <article class="seat reveal">
-            <h3>The software behind it</h3>
-            <p>Each keeps its own licence, and we are grateful to the people who make them and give them away.</p>
-            <ul class="soft">
-              <li><b>Chart.js</b>, for the charts <span>MIT licence</span></li>
-              <li><b>pdf.js</b>, for reading PDF letters <span>Apache licence 2.0</span></li>
-              <li><b>mammoth.js</b>, for reading Word letters <span>BSD licence</span></li>
-              <li><b>jsPDF</b> and <b>html2canvas</b>, for saving reports as PDFs <span>MIT licence</span></li>
-              <li><b>JSZip</b>, for downloading everything you have logged <span>MIT licence</span></li>
-              <li><b>ZXing</b>, for scanning barcodes <span>Apache licence 2.0</span></li>
-              <li><b>Firebase</b>, Google's sign-in and database <span>Apache licence 2.0</span></li>
-              <li><b>Fraunces</b> and <b>Inter</b>, the typefaces <span>SIL Open Font Licence</span></li>
-            </ul>
-          </article>
-          <article class="seat reveal d1">
-            <h3>Want to help too?</h3>
-            <p>Tell someone who might need Daybook, <a href="support-daybook.html">support Daybook</a>, or tell us what to build next: <a href="mailto:support@mymedicaldaybook.co.uk">support@mymedicaldaybook.co.uk</a>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="sec-break" aria-label="Get the app">
       <div class="wrap">
         <div class="getband reveal" aria-labelledby="gb-f"><div class="gb-head"><img class="gb-icon" src="icons/icon-264.webp" alt="" width="92" height="92" loading="lazy"><div><p class="gb-kicker">Join the family</p><h2 class="gb-title" id="gb-f">Start your own Daybook.</h2><p class="gb-line">On iPhone, Android or any browser.</p></div></div><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=uk.co.mark1apps.daybook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V9.5z"/><path d="M5 9.5a7 7 0 0 1 14 0"/><path d="M8.5 5l-1.5-2.2M15.5 5l1.5-2.2"/><circle cx="9.5" cy="7.2" r=".7" fill="currentColor"/><circle cx="14.5" cy="7.2" r=".7" fill="currentColor"/><path d="M9 18.5v2.5M15 18.5v2.5"/></svg><small>Android · open Beta</small><b>Google Play</b></a><a class="store" href="https://testflight.apple.com/join/4gUcyMJW" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M10.5 4.6h3"/><path d="M10.8 19h2.4"/></svg><small>iPhone · Beta on</small><b>TestFlight</b></a><a class="store web" href="https://app.mymedicaldaybook.co.uk/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><small>Any device</small><b>In your browser</b></a></div><p class="gb-note"><a href="index.html#try">Or try a demo first, no account needed</a></p></div>
@@ -260,13 +205,13 @@
         <img src="icons/icon-96.png" alt="" width="44" height="44">
         <span><span class="pre">My Medical</span> <span class="name">Daybook</span><span class="sr-only">, home</span></span>
       </a>
-      <nav aria-label="Legal and help"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="family.html#thanks">With thanks</a><a href="index.html#get">Get the app</a></nav>
+      <nav aria-label="Legal and help"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="thanks.html">With thanks</a><a href="index.html#get">Get the app</a></nav>
       <span class="co"><img src="icons/mark1apps-line-64.png" alt="" width="32" height="28" loading="lazy">Made by Mark 1 Apps Ltd</span>
       <p>Copyright <span data-year>2026</span> Mark 1 Apps Ltd. All rights reserved. Mark 1 Apps Ltd is a company registered in England and Wales, number 17510025. Registered office: 71-75 Shelton Street, London WC2H 9JQ.</p>
       <p>Registered with the Information Commissioner's Office, number ZC275185. Contact: <a href="mailto:support@mymedicaldaybook.co.uk">support@mymedicaldaybook.co.uk</a>.</p>
       <p>Daybook is not a medical device and gives no medical advice. In an emergency call 999; for urgent advice call 111.</p>
     </div>
   </footer>
-  <script src="js/site.js?v=59" defer></script>
+  <script src="js/site.js?v=60" defer></script>
 </body>
 </html>

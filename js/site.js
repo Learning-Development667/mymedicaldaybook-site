@@ -355,8 +355,8 @@
     });
   }
 
-  /* The phone menu closes when a link in it is chosen, or on Escape. */
-  $$('.top .menu').forEach(function (m) {
+  /* The phone menu and the About us drop-down close when a link in them is chosen, on Escape, or on a click elsewhere. */
+  $$('.top .menu, .top .aboutnav').forEach(function (m) {
     $$('a', m).forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
     m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
     document.addEventListener('click', function (ev) { if (m.open && !m.contains(ev.target)) m.open = false; });

@@ -997,3 +997,20 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .seats.thx ul.soft li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .seats.thx ul.soft li span { display: block; margin-top: 2px; color: var(--muted); font-size: 15px; }
 @media (max-width: 819px) { .seats.thx { grid-template-columns: minmax(0, 1fr); } }
+/* 16 December 2026: About us drop-down in the header (Mark chose it): Our story, Meet the Family, With thanks */
+.top .aboutnav { position: relative; }
+.top .aboutnav summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 4px; cursor: pointer; font-weight: 600; font-size: 16px; color: var(--teal); white-space: nowrap; border-radius: 10px; }
+.top .aboutnav summary::-webkit-details-marker { display: none; }
+.top .aboutnav summary:hover { text-decoration: underline; }
+.top .aboutnav summary svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.top .aboutnav[open] summary svg { transform: rotate(180deg); }
+.top .about-list { position: absolute; left: -10px; top: calc(100% + 6px); min-width: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px; display: grid; z-index: 30; }
+.top nav .about-list a { display: flex; min-height: 48px; align-items: center; padding: 0 14px; border-radius: 10px; font-size: 17px; }
+.top nav .about-list a:hover { background: var(--mist); text-decoration: none; }
+.top nav .about-list a[aria-current="page"] { color: var(--teal); font-weight: 600; }
+@media (max-width: 860px) { .top .aboutnav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .top .aboutnav summary svg { transition: none; } }
+/* With thanks, its own page again */
+.thx-lead { font-size: 20px; margin: 12px 0 32px; max-width: 40em; color: var(--slate); }
+main > .seats.thx { margin-bottom: clamp(48px, 7vw, 96px); }
+.seats.thx .seat h2 { font-size: 26px; margin: 0; }

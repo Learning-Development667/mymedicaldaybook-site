@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=43">
+  <link rel="stylesheet" href="css/site.css?v=46">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mymedicaldaybook.co.uk/#website","url":"https://mymedicaldaybook.co.uk/","name":"My Medical Daybook","alternateName":"Daybook","description":"Your companion between appointments.","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://mymedicaldaybook.co.uk/#org","name":"Mark 1 Apps Ltd","url":"https://mymedicaldaybook.co.uk/","logo":"https://mymedicaldaybook.co.uk/icons/icon-512.png"}]}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},2500);</script>
 </head>
@@ -42,14 +42,18 @@
         <a class="navlink" href="#does">How it works</a>
         <a class="navlink" href="#who">Who it helps</a>
         <a class="navlink" href="#reports">The reports</a>
-        <a class="navlink" href="story.html">Our story</a>
-        <a class="navlink family" href="family.html"><span class="long">Meet the Family</span><span class="short">Family</span></a>
+        <details class="aboutnav">
+          <summary>About us <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="about-list">
+            <a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="thanks.html">With thanks</a>
+          </div>
+        </details>
         <a class="navlink support" href="support-daybook.html">Support Daybook</a>
         <a class="navlink keep" href="#try">Try a demo</a>
         <details class="menu">
           <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="menu-list">
-            <a href="#does">How it works</a><a href="#reports">The reports</a><a href="#guide">See it work</a><a href="#try">Try a demo</a><a href="#track">Choose what you track</a><a href="#who">Who it helps</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a>
+            <a href="#does">How it works</a><a href="#reports">The reports</a><a href="#guide">See it work</a><a href="#try">Try a demo</a><a href="#track">Choose what you track</a><a href="#who">Who it helps</a><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="thanks.html">With thanks</a><a href="help.html">Help</a><a href="support-daybook.html">Support Daybook</a>
           </div>
         </details>
         <a class="btn" href="#get">Get the app</a>
@@ -526,7 +530,7 @@
       </a>
       <div class="fcols">
         <nav aria-label="Daybook"><h2>Daybook</h2><a href="#does">How it works</a><a href="#try">Try a demo</a><a href="#get">Get the app</a><a href="help.html">Help</a></nav>
-        <nav aria-label="About us"><h2>About us</h2><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="family.html#thanks">With thanks</a><a href="support-daybook.html">Support Daybook</a></nav>
+        <nav aria-label="About us"><h2>About us</h2><a href="story.html">Our story</a><a href="family.html">Meet the Family</a><a href="thanks.html">With thanks</a><a href="support-daybook.html">Support Daybook</a></nav>
         <nav aria-label="Legal"><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></nav>
       </div>
       <span class="co"><img src="icons/mark1apps-line-64.png" alt="" width="32" height="28" loading="lazy">Made by Mark 1 Apps Ltd</span>
@@ -536,6 +540,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=59" defer></script>
+  <script src="js/site.js?v=60" defer></script>
 </body>
 </html>
