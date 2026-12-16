@@ -988,3 +988,12 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 /* Rob's photo came only 336 pixels wide: never shown wider than that */
 .v5 .q5photo.small { max-width: 336px; }
 .v5 .supband h2 { margin-bottom: 12px; }
+/* 16 December 2026: With thanks in full as Meet the Family's fifth part (Mark: the teaser looked like an afterthought) */
+.seats.thx { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.seats.thx .seat { align-self: start; }
+.seats.thx ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; color: var(--slate); font-size: 17px; }
+.seats.thx ul b { color: var(--ink); }
+.seats.thx ul.soft { list-style: none; padding: 0; gap: 0; }
+.seats.thx ul.soft li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.seats.thx ul.soft li span { display: block; margin-top: 2px; color: var(--muted); font-size: 15px; }
+@media (max-width: 819px) { .seats.thx { grid-template-columns: minmax(0, 1fr); } }
