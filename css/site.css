@@ -965,3 +965,6 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 @media (min-width: 820px) { .v5 .how5 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); } .v5 .how5 .sheet { width: 100%; transform: none; } }
 .v5 .how5 .sheet .page-open:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .v5 .how5 .sheet { transform: none; }
+/* 16 December 2026: Helen's and Rob's quotes stacked in the Patients tab */
+.whopanel .qstack { display: grid; gap: 18px; align-content: start; align-items: start; }
+.whopanel .qstack > .quote { align-self: start; }

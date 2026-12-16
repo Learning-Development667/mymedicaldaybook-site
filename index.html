@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=38">
+  <link rel="stylesheet" href="css/site.css?v=39">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mymedicaldaybook.co.uk/#website","url":"https://mymedicaldaybook.co.uk/","name":"My Medical Daybook","alternateName":"Daybook","description":"Your companion between appointments.","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://mymedicaldaybook.co.uk/#org","name":"Mark 1 Apps Ltd","url":"https://mymedicaldaybook.co.uk/","logo":"https://mymedicaldaybook.co.uk/icons/icon-512.png"}]}</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},2500);</script>
 </head>
@@ -74,7 +74,7 @@
       <nav class="who-pick" aria-label="Who are you?">
         <a href="#for-patients" data-tab="patients"><small>I'm living with</small> <span>a condition</span></a>
         <a href="#for-carers" data-tab="carers"><small>I'm caring for</small> <span>someone</span></a>
-        <a href="#clinicians" data-tab="clinicians"><small>I'm a nurse,</small> <span>doctor or therapist</span></a>
+        <a href="#clinicians" data-tab="clinicians"><small>I'm a</small> <span>healthcare professional</span></a>
       </nav>
     </section>
     <a class="peekcue" href="#does"><span class="arr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span>Just looking? Scroll down <small>to see how Daybook works</small></span></a>
@@ -181,7 +181,7 @@
         <div class="whotabs" role="tablist" aria-label="Who it helps" hidden>
           <button type="button" role="tab" id="tab-patients" aria-controls="for-patients" aria-selected="true">Patients</button>
           <button type="button" role="tab" id="tab-carers" aria-label="Carers and family" aria-controls="for-carers" aria-selected="false" tabindex="-1"><span class="tl">Carers and family</span><span class="ts" aria-hidden="true">Carers</span></button>
-          <button type="button" role="tab" id="tab-clinicians" aria-label="Nurses and doctors" aria-controls="clinicians" aria-selected="false" tabindex="-1"><span class="tl">Nurses and doctors</span><span class="ts" aria-hidden="true">Clinicians</span></button>
+          <button type="button" role="tab" id="tab-clinicians" aria-label="Healthcare professionals" aria-controls="clinicians" aria-selected="false" tabindex="-1"><span class="tl">Healthcare professionals</span><span class="ts" aria-hidden="true">Healthcare</span></button>
         </div>
         <div class="whopanel" id="for-patients" role="tabpanel" aria-labelledby="tab-patients">
           <div>
@@ -195,10 +195,17 @@
             </ul>
             <div class="ctas"><a class="btn" href="#get">Get the app</a><a class="btn-ghost" href="#try">Try a demo</a></div>
           </div>
-          <blockquote class="quote">
-            <p>"Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, 'Oh, I should have asked that.' &hellip; My questions are there in front of me too."</p>
-            <p class="by">Helen<span>, a friend of Mark and Shelley, living with Crohn's disease</span></p>
-          </blockquote>
+          <div class="qstack">
+            <blockquote class="quote">
+              <p>"Before Daybook, I'd get myself in a right old pickle trying to remember everything, then come home from an appointment and think, 'Oh, I should have asked that.' &hellip; My questions are there in front of me too."</p>
+              <p class="by">Helen<span>, a friend of Mark and Shelley, living with Crohn's disease</span></p>
+            </blockquote>
+            <!-- Rob's own words, sent by email on 16 December 2026, shortened with his agreement (Mark) -->
+            <blockquote class="quote">
+              <p>"Before Daybook, it was difficult to bring all these things together and understand how they influenced one another. &hellip; Daybook gives me what I would describe as a single source of truth. Rather than relying on memory, I can refer to a record of my symptoms, medication, activity and general wellbeing."</p>
+              <p class="by">Rob<span>, who served 24 years in the British Army, living with sciatica and osteoarthritis</span></p>
+            </blockquote>
+          </div>
         </div>
         <div class="whopanel" id="for-carers" role="tabpanel" aria-labelledby="tab-carers">
           <div>
@@ -229,7 +236,7 @@
               <li><b>Nobody watches it:</b> Daybook does not monitor anyone, and a report is not a referral.</li>
               <li><b>Who runs it:</b> Mark 1 Apps Ltd, registered with the ICO. Not a medical device, and not an NHS service.</li>
             </ul>
-            <p><a href="media/report-notes-1.jpg">See an example page</a>, made with made-up details.</p>
+            <p><a href="media/report-notes-1.jpg?v=2">See an example page</a>, made with made-up details.</p>
           </div>
           <!-- Carmen Kane's own words, given 17 November 2026; "cancer" taken out of the last sentence with her agreement (Mark, 18 November 2026) -->
           <blockquote class="quote">
@@ -271,7 +278,7 @@
           <button class="chip" type="button" data-report="mood" aria-pressed="false">Mood and wellbeing</button>
         </div>
         <figure class="pages" data-report="notes" data-n="2" data-cap="Notes for the team: two pages for the nurse or doctor. The week at a glance, the questions with room for the answers, the charts, and the week's notes in the patient's own words.">
-          <div class="page"><a class="page-open" href="media/report-notes-1.jpg" aria-label="Open this page full size: Notes for the team, page 1"><picture><source type="image/webp" srcset="media/report-notes-1.webp"><img src="media/report-notes-1.jpg" alt="Notes for the team, page 1: eight tiles with the week's temperature, heart rate, blood pressure, oxygen, pain, sleep, protein and mood, the when-needed medicines, the questions, and a table of the three days after treatment." width="1000" height="1415" loading="lazy"></picture></a></div>
+          <div class="page"><a class="page-open" href="media/report-notes-1.jpg?v=2" aria-label="Open this page full size: Notes for the team, page 1"><picture><source type="image/webp" srcset="media/report-notes-1.webp?v=2"><img src="media/report-notes-1.jpg?v=2" alt="Notes for the team, page 1: eight tiles with the week's temperature, heart rate, blood pressure, oxygen, pain, sleep, protein and mood, the when-needed medicines, the questions, and a table of the three days after treatment." width="1000" height="1415" loading="lazy"></picture></a></div>
           <div class="page"><a class="page-open" href="media/report-notes-2.jpg" aria-label="Open this page full size: Notes for the team, page 2"><picture><source type="image/webp" srcset="media/report-notes-2.webp"><img src="media/report-notes-2.jpg" alt="Notes for the team, page 2: small charts of the week's readings, each with its own key." width="1000" height="1416" loading="lazy"></picture></a></div>
         </figure>
         <figure class="pages" data-report="ibd" data-n="3" data-cap="Crohn's and colitis: bowels, blood and urgency against the person's own usual, flare days and calls to the advice line, injections and steroid courses, results exactly as the lab gave them, and the questions for the gastro team." hidden>
@@ -476,6 +483,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=58" defer></script>
+  <script src="js/site.js?v=59" defer></script>
 </body>
 </html>
