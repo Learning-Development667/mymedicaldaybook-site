@@ -968,3 +968,8 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 /* 16 December 2026: Helen's and Rob's quotes stacked in the Patients tab */
 .whopanel .qstack { display: grid; gap: 18px; align-content: start; align-items: start; }
 .whopanel .qstack > .quote { align-self: start; }
+
+/* 16 December 2026: Hayley's photo, the whole picture, at the top of her quote (Mark: never a head shot) */
+.v5 .q5photo { display: block; margin: 0 0 18px; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+.v5 .q5photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 899px) { .v5 .q5photo { max-width: 420px; } }
