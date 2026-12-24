@@ -894,6 +894,10 @@ html.tabs .whopanel + .whopanel { margin-top: 0; }
 .v5 .supband .bmc img { display: block; width: 272px; max-width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(23, 38, 58, .25)); }
 @media (max-width: 819px) { .v5 .supband { grid-template-columns: minmax(0, 1fr); } }
 .v5 .q5photo.small { max-width: 336px; }
+.v5 .q5wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(22px, 3vw, 40px); align-items: start; }
+.v5 .q5cols { display: grid; gap: 12px; margin-top: 12px; }
+.v5 .q5cols p + p { margin-top: 0; }
+@media (max-width: 899px) { .v5 .q5wide { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .v5 .supband h2 { margin-bottom: 12px; }
 .seats.thx { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .seats.thx .seat { align-self: start; }
