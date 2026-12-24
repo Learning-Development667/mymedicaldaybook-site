@@ -2,8 +2,6 @@
   'use strict';
   window.siteReady = true;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var APP = 'https://app.mymedicaldaybook.co.uk/';
-  var BRIDGE = 'https://bridge.mymedicaldaybook.co.uk';
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var io = 'IntersectionObserver' in window;
@@ -69,72 +67,6 @@
     tick();
   }
 
-  var G = { data: null, topic: null, i: 0, timer: 0, playing: false, visible: false };
-  var STEP_MS = 9000;
-  var gphone = $('#g-phone');
-  if (gphone) {
-    var gsay = $('#g-say'), gimg = $('#g-img'), gring = $('#g-ring'), gstep = $('#g-step'), gcap = $('#g-cap'), gintro = $('#g-intro'), glist = $('#g-list'), gchips = $('#g-chips'), gplay = $('#g-play');
-    var show = function (i) {
-      var t = G.topic; if (!t) return;
-      G.i = (i + t.steps.length) % t.steps.length;
-      var st = t.steps[G.i];
-      gimg.src = 'guide/' + st.file;
-      gimg.alt = st.caption;
-      var next = t.steps[(G.i + 1) % t.steps.length];
-      if (G.playing && next && next.file !== st.file) { var pre = new Image(); pre.src = 'guide/' + next.file; }
-      if (st.tap) { gring.hidden = false; gring.style.left = (st.tap.x * 100) + '%'; gring.style.top = (st.tap.y * 100) + '%'; } else { gring.hidden = true; }
-      gstep.textContent = 'Step ' + (G.i + 1) + ' of ' + t.steps.length;
-      gcap.textContent = st.caption;
-      if (gsay) gsay.textContent = gstep.textContent + '. ' + st.caption;
-      $$('li', glist).forEach(function (li, k) { li.classList.toggle('is-current', k === G.i); });
-    };
-    var stop = function () { G.playing = false; clearInterval(G.timer); G.timer = 0; gplay.textContent = 'Play'; };
-    var play = function () {
-      G.playing = true; gplay.textContent = 'Pause';
-      clearInterval(G.timer);
-      G.timer = setInterval(function () { if (!G.visible || document.hidden) return; show(G.i + 1); }, STEP_MS);
-    };
-    var openTopic = function (t, auto) {
-      G.topic = t; G.i = 0;
-      $$('button', gchips).forEach(function (b) {
-        var on = b.getAttribute('data-topic') === t.key;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
-        if (on && gchips.scrollWidth > gchips.clientWidth) gchips.scrollTo({ left: Math.max(0, b.offsetLeft - gchips.offsetLeft - 16), behavior: reduced ? 'auto' : 'smooth' });
-      });
-      gintro.textContent = t.intro || '';
-      glist.innerHTML = '';
-      t.steps.forEach(function (st, i) { var li = document.createElement('li'), sb = document.createElement('button'); sb.type = 'button'; sb.className = 'gstepbtn'; sb.textContent = st.caption; sb.addEventListener('click', function () { stop(); show(i); }); li.appendChild(sb); glist.appendChild(li); });
-      show(0);
-      stop();
-    };
-    var load = function () {
-      return fetch('guide/guide.json?v=66').then(function (r) { if (!r.ok) throw new Error('guide ' + r.status); return r.json(); });
-    };
-    var boot = function () { load().then(function (d) {
-      G.data = d;
-      gchips.innerHTML = '';
-      var order = ['story'].concat(d.topics.map(function (t) { return t.key; }).filter(function (k) { return k !== 'story'; }));
-      order.forEach(function (key) {
-        var t = d.topics.filter(function (x) { return x.key === key; })[0]; if (!t) return;
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-topic', t.key); b.setAttribute('aria-pressed', 'false'); b.textContent = t.title;
-        b.addEventListener('click', function () { openTopic(t); });
-        b.addEventListener('keydown', function (ev) {
-          var bs = $$('button', gchips), k = bs.indexOf(b);
-          var n = ev.key === 'ArrowRight' ? k + 1 : ev.key === 'ArrowLeft' ? k - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? bs.length - 1 : null;
-          if (n === null) return; ev.preventDefault(); var to = bs[(n + bs.length) % bs.length]; bs.forEach(function (x) { x.tabIndex = x === to ? 0 : -1; }); to.focus();
-        });
-        gchips.appendChild(b);
-      });
-      var first = d.topics.filter(function (x) { return x.key === 'story'; })[0] || d.topics[0];
-      openTopic(first, true);
-    }).catch(function (e) { gcap.textContent = 'The guide needs a connection. Try again when you have signal.'; gchips.innerHTML = ''; }); };
-    if (io) { var gio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { gio.disconnect(); boot(); } }, { rootMargin: '900px 0px' }); gio.observe(gphone); } else boot();
-    $('#g-prev').addEventListener('click', function () { stop(); show(G.i - 1); });
-    $('#g-next').addEventListener('click', function () { stop(); show(G.i + 1); });
-    gplay.addEventListener('click', function () { if (G.playing) stop(); else { show(G.i + 1); play(); } });
-    gphone.addEventListener('click', function () { if (G.playing) stop(); else play(); });
-    if (io) { new IntersectionObserver(function (entries) { entries.forEach(function (e) { G.visible = e.isIntersecting; }); }, { threshold: 0.3 }).observe(gphone); } else { G.visible = true; }
-  }
 
   var swp = $('#sw-picks');
   if (swp) {
@@ -176,44 +108,6 @@
     pick(rchips.getAttribute('data-first') || 'notes');
   }
 
-  var box = $('#beta-code');
-  if (box) {
-    var checkBtn = $('#beta-check'), msg = $('#beta-msg'), go = $('#beta-go'), okline = $('#beta-ok'), picks = $$('#beta-go [data-for]');
-    var tidy = function (v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24); };
-    var say = function (text, bad) { msg.textContent = text; msg.classList.toggle('is-bad', !!bad); };
-    var check = function () {
-      var code = tidy(box.value);
-      box.value = code;
-      go.hidden = true;
-      if (!code) { say('Type the code first.', true); box.focus(); return; }
-      say('Checking the code.');
-      checkBtn.disabled = true;
-      fetch(BRIDGE + '/beta-info?code=' + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (d) {
-        checkBtn.disabled = false;
-        if (d && d.valid) {
-          say('');
-          okline.textContent = d.label ? 'Your code from ' + d.label + ' is good.' : 'Your code is good.';
-          picks.forEach(function (a) { a.href = APP + '?beta=' + encodeURIComponent(code) + '&for=' + a.getAttribute('data-for'); });
-          go.hidden = false;
-          if (picks[0]) picks[0].focus({ preventScroll: true });
-          go.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-        } else {
-          say((d && d.message) || 'That code is not one we know. Check it with whoever gave it to you.', true);
-          box.focus();
-        }
-      }).catch(function () {
-        checkBtn.disabled = false;
-        say('Could not check the code just now. Try again in a moment, or email support@mymedicaldaybook.co.uk.', true);
-      });
-    };
-    checkBtn.addEventListener('click', check);
-    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
-    box.addEventListener('input', function () { go.hidden = true; say(''); });
-    try {
-      var fromLink = tidy(new URL(location.href).searchParams.get('beta'));
-      if (fromLink) { box.value = fromLink; check(); var sec = $('#beta'); if (sec) sec.scrollIntoView({ block: 'start' }); }
-    } catch (e) {  }
-  }
 
   var famLinks = $$('.famnav a');
   if (famLinks.length && io) {
