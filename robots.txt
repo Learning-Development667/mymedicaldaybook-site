@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /tools/
+Disallow: /.claude/
 
 Sitemap: https://mymedicaldaybook.co.uk/sitemap.xml

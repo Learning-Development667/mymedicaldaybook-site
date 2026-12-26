@@ -6,6 +6,14 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var io = 'IntersectionObserver' in window;
 
+  var code = (new URLSearchParams(location.search).get('invite') || '');
+  if (/^[A-Za-z0-9_-]{8,64}$/.test(code)) {
+    var bar = document.createElement('p'); bar.className = 'invitebar';
+    bar.appendChild(document.createTextNode("This is an invite to someone's Daybook. "));
+    var to = document.createElement('a'); to.href = 'https://app.mymedicaldaybook.co.uk/?invite=' + encodeURIComponent(code); to.textContent = 'Open it in Daybook';
+    bar.appendChild(to); document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   var hero = $('.hero .film, .h5 .film');
   var clip = hero && hero.querySelector('video');
   if (clip && !reduced && !($('.h5') && window.matchMedia('(max-width: 820px)').matches)) {
