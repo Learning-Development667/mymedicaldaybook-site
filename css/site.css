@@ -99,14 +99,14 @@ p { margin: 0; }
 .hero .film.playing video { opacity: 1; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1; background: linear-gradient(to top, rgba(10, 24, 30, .78), rgba(10, 24, 30, .42) 55%, rgba(10, 24, 30, 0)); pointer-events: none; }
 .hero-pre { display: block; margin-bottom: 8px; font-weight: 600; font-size: clamp(0.875rem, 2.4vw, 1.25rem); letter-spacing: .22em; line-height: 1; color: var(--paper-teal); text-transform: uppercase; }
-.hero-brand { display: block; font-family: var(--head); font-weight: 600; font-size: clamp(4.5rem, 19vw, 8.75rem); letter-spacing: -0.01em; line-height: 1.05; color: var(--paper-ink); }
+.hero-brand { display: block; font-family: var(--head); font-weight: 600; font-size: min(23vw, clamp(4.5rem, 19vw, 8.75rem)); letter-spacing: -0.01em; line-height: 1.05; color: var(--paper-ink); }
 @keyframes bandBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 @keyframes cueRing { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
 @keyframes bandSweep { 0% { background-position: 130% 0; } 30%, 100% { background-position: -30% 0; } }header .btn .short { display: none; }
 @media (max-width: 420px) { header .btn .long { display: none; } header .btn .short { display: inline; } }
 @media (max-width: 360px) { header.top .lockup > span:not(.sr-only) .pre, header.top .lockup > span .name { display: none; } header .btn { padding: 10px 14px; font-size: 1rem; white-space: nowrap; } }
 @media (max-height: 800px) {
-  .hero-brand { font-size: clamp(3.75rem, min(19vw, 14vh), 7.5rem); }
+  .hero-brand { font-size: min(23vw, clamp(3.75rem, min(19vw, 14vh), 7.5rem)); }
 }
 @keyframes heroIn { from { opacity: 0; filter: blur(7px); transform: translateY(8px); } to { opacity: 1; filter: blur(0); transform: none; } }
 .sec { padding-block: clamp(52px, 8vw, 112px); position: relative; }
@@ -537,7 +537,7 @@ html:has(.famnav) { scroll-padding-top: 160px; }
 
 .v5 { --gold: #D6AA5A; --navy5: #17263A; }
 @media (prefers-color-scheme: dark) { .v5 { --navy5: #0A141B; } }
-.v5 .h5 { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: min(calc(100svh - 72px), 900px); background: var(--paper); color: var(--paper-ink); isolation: isolate; overflow: hidden; }
+.v5 .h5 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: min(calc(100svh - 72px), 900px); background: var(--paper); color: var(--paper-ink); isolation: isolate; overflow: hidden; }
 .v5 .h5 .film { position: absolute; inset: 0; z-index: -2; }
 .v5 .h5 .film img, .v5 .h5 .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 40%; }
 .v5 .h5 .film video { opacity: 0; transition: opacity .6s ease; }
@@ -582,11 +582,11 @@ html:has(.famnav) { scroll-padding-top: 160px; }
 .v5 .appt5 h3 { font-size: 1.5rem; margin-bottom: 8px; }
 .v5 .appt5 p { font-size: 1.125rem; }
 
-.v5 .picks5 { display: grid; gap: 14px; margin-top: 28px; }
+.v5 .picks5 { display: grid; gap: 14px; margin-top: 28px; grid-template-columns: minmax(0, 1fr); }
 .v5 .picks5 button { display: grid; gap: 4px; align-content: center; text-align: left; min-height: 80px; padding: 14px 20px; border-radius: 18px; border: 1px solid var(--gold); background: var(--page); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 6px 18px rgba(23, 38, 58, .08); transition: transform .15s ease, box-shadow .15s ease; }
 .v5 .picks5 button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(23, 38, 58, .14); }
 .v5 .picks5 b { font: 600 20px/1.15 var(--head); }
-.v5 .picks5 span { font-size: 0.9375rem; color: var(--slate); }
+.v5 .picks5 span { overflow-wrap: anywhere; font-size: 0.9375rem; color: var(--slate); }
 .v5 .picks5 button[aria-pressed="true"] { background: #17263A; color: #FFFFFF; box-shadow: 0 0 0 2px var(--gold), 0 12px 28px rgba(23, 38, 58, .25); }
 .v5 .picks5 button[aria-pressed="true"] span { color: #C9D5DE; }
 .v5 .picks5 button:focus-visible, .v5 .sw5-arrow:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
@@ -739,3 +739,6 @@ footer .co { white-space: normal; max-width: 100%; }
 }
 main li { overflow-wrap: anywhere; }
 @media (max-width: 14em) { h1, h2, h3, p, li, b, a { -webkit-hyphens: auto; hyphens: auto; } }
+
+.sec-head { min-width: 0; }
+.sec-head h2, .pack h3, .doc h2 { overflow-wrap: anywhere; }
